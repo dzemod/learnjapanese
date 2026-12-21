@@ -3004,7 +3004,27 @@
         {"id":"mnn-42-48","kanji":"","kana":"また","ukrainian":"а також, ще","verbGroup":"","hint":"","section":"reading","source":"textbook"},
         {"id":"mnn-42-49","kanji":"～の 代わりに","kana":"～の かわりに","ukrainian":"замість ~","verbGroup":"","hint":"","section":"reading","source":"textbook"},
         {"id":"mnn-42-50","kanji":"","kana":"どこででも","ukrainian":"всюди","verbGroup":"","hint":"","section":"reading","source":"textbook"},
-        {"id":"mnn-42-51","kanji":"今では","kana":"いまでは","ukrainian":"зараз, тепер","verbGroup":"","hint":"","section":"reading","source":"textbook"}
+        {"id":"mnn-42-51","kanji":"今では","kana":"いまでは","ukrainian":"зараз, тепер","verbGroup":"","hint":"","section":"reading","source":"textbook"},
+        {"id":"mnn-42-52","kanji":"","kana":"クリップ","ukrainian":"скріпки","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-42-53","kanji":"画びょう","kana":"がびょう","ukrainian":"кнопки, шпильки","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-42-54","kanji":"","kana":"カッター","ukrainian":"ніж для паперу","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-42-55","kanji":"削ります","kana":"けずります","ukrainian":"точити","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-42-56","kanji":"","kana":"ファイルする","ukrainian":"підшивати у папку","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-42-57","kanji":"","kana":"ガムテープ","ukrainian":"клейка стрічка","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-42-58","kanji":"","kana":"のり","ukrainian":"клей","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-42-59","kanji":"鉛筆削り","kana":"えんぴつけずり","ukrainian":"гострило для олівців","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-42-60","kanji":"修正液","kana":"しゅうせいえき","ukrainian":"коректор","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-42-61","kanji":"電卓","kana":"でんたく","ukrainian":"калькулятор","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-42-62","kanji":"定規","kana":"じょうぎ","ukrainian":"лінійка","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-42-63","kanji":"切る","kana":"きる","ukrainian":"різати","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-42-64","kanji":"釘を打つ","kana":"くぎをうつ","ukrainian":"забивати цвяхи","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-42-65","kanji":"挟む","kana":"はさむ","ukrainian":"затискати","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-42-66","kanji":"曲げる","kana":"まげる","ukrainian":"згинати","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-42-67","kanji":"ねじを締める","kana":"ねじをしめる","ukrainian":"закручувати болт","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-42-68","kanji":"緩める","kana":"ゆるめる","ukrainian":"відкручувати, послаблювати","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-42-69","kanji":"","kana":"のこぎり","ukrainian":"пила","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-42-70","kanji":"金づち","kana":"かなづち","ukrainian":"молоток","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-42-71","kanji":"","kana":"ペンチ","ukrainian":"плоскогубці","verbGroup":"","hint":"","section":"main","source":"table"}
       ]
     },
     {
@@ -3042,7 +3062,29 @@
         {"id":"mnn-43-27","kanji":"","kana":"そのうえ","ukrainian":"до того ж, крім того","verbGroup":"","hint":"","section":"dialogue","source":"textbook"},
         {"id":"mnn-43-28","kanji":"","kana":"～と いいます","ukrainian":"називається ~, (когось) звуть ~","verbGroup":"","hint":"","section":"dialogue","source":"textbook"},
         {"id":"mnn-43-29","kanji":"","kana":"ばら","ukrainian":"троянда","verbGroup":"","hint":"","section":"reading","source":"textbook"},
-        {"id":"mnn-43-30","kanji":"","kana":"ドライブ","ukrainian":"поїздка / прогулянка автомобілем","verbGroup":"","hint":"","section":"reading","source":"textbook"}
+        {"id":"mnn-43-30","kanji":"","kana":"ドライブ","ukrainian":"поїздка / прогулянка автомобілем","verbGroup":"","hint":"","section":"reading","source":"textbook"},
+        {"id":"mnn-43-31","kanji":"輸出が増えます","kana":"ゆしゅつがふえます","ukrainian":"експорт зростає","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-43-32","kanji":"輸出が減ります","kana":"ゆしゅつがへります","ukrainian":"експорт зменшується","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-43-33","kanji":"値段が上がります","kana":"ねだんがあがります","ukrainian":"ціна підвищується","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-43-34","kanji":"値段が下がります","kana":"ねだんがさがります","ukrainian":"ціна знижується","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-43-35","kanji":"ひもが切れます","kana":"ひもがきれます","ukrainian":"шнурок рветься","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-43-36","kanji":"ボタンが取れます","kana":"ボタンがとれます","ukrainian":"ґудзик відривається","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-43-37","kanji":"荷物が落ちます","kana":"にもつがおちます","ukrainian":"багаж падає","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-43-38","kanji":"","kana":"ガソリンがなくなります","ukrainian":"бензин закінчується","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-43-39","kanji":"活発な","kana":"かっぱつな","ukrainian":"активний, жвавий","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-43-40","kanji":"誠実な","kana":"せいじつな","ukrainian":"щирий, чесний","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-43-41","kanji":"","kana":"わがままな","ukrainian":"егоїстичний, примхливий","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-43-42","kanji":"大人しい","kana":"おとなしい","ukrainian":"спокійний, тихий, слухняний","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-43-43","kanji":"不真面目な","kana":"ふまじめな","ukrainian":"несерйозний, недбалий","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-43-44","kanji":"気が長い","kana":"きがながい","ukrainian":"терплячий","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-43-45","kanji":"気が短い","kana":"きがみじかい","ukrainian":"нетерплячий, запальний","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-43-46","kanji":"気が強い","kana":"きがつよい","ukrainian":"сильний духом, вольовий","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-43-47","kanji":"気が弱い","kana":"きがよわい","ukrainian":"боязкий, слабодухий","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-43-48","kanji":"頑固な","kana":"がんこな","ukrainian":"впертий","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-43-49","kanji":"素直な","kana":"すなおな","ukrainian":"слухняний, м’який, щирий","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-43-50","kanji":"意地悪な","kana":"いじわるな","ukrainian":"злобний, лихий, підлий","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-43-51","kanji":"勝ち気な","kana":"かちきな","ukrainian":"завзятий, упертий, непоступливий","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-43-52","kanji":"神経質な","kana":"しんけいしつな","ukrainian":"нервовий, надто чутливий","verbGroup":"","hint":"","section":"main","source":"table"}
       ]
     },
     {
@@ -3091,7 +3133,32 @@
         {"id":"mnn-44-38","kanji":"例えば","kana":"たとえば","ukrainian":"наприклад","verbGroup":"","hint":"","section":"reading","source":"textbook"},
         {"id":"mnn-44-39","kanji":"別れます","kana":"わかれます","ukrainian":"розлучатися","verbGroup":"II","hint":"","section":"reading","source":"textbook"},
         {"id":"mnn-44-40","kanji":"","kana":"これら","ukrainian":"ці (речі, слова тощо)","verbGroup":"","hint":"","section":"reading","source":"textbook"},
-        {"id":"mnn-44-41","kanji":"縁起が 悪い","kana":"えんぎが わるい","ukrainian":"нещаслива (прикмета), не на добре","verbGroup":"","hint":"","section":"reading","source":"textbook"}
+        {"id":"mnn-44-41","kanji":"縁起が 悪い","kana":"えんぎが わるい","ukrainian":"нещаслива (прикмета), не на добре","verbGroup":"","hint":"","section":"reading","source":"textbook"},
+        {"id":"mnn-44-42","kanji":"事故が起きます","kana":"じこがおきます","ukrainian":"стається аварія, трапляється нещасний випадок","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-44-43","kanji":"一倍","kana":"いちばい","ukrainian":"в один раз","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-44-44","kanji":"二倍","kana":"にばい","ukrainian":"у два рази","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-44-45","kanji":"理髪店","kana":"りはつてん","ukrainian":"чоловіча перукарня","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-44-46","kanji":"","kana":"パーマ","ukrainian":"завивка","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-44-47","kanji":"","kana":"リンス","ukrainian":"ополіскувач, кондиціонер для волосся","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-44-48","kanji":"","kana":"トリートメント","ukrainian":"засіб для догляду, лікувальна процедура для волосся","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-44-49","kanji":"","kana":"ブロー","ukrainian":"сушка феном","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-44-50","kanji":"","kana":"ヘアダイ","ukrainian":"фарбування волосся","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-44-51","kanji":"","kana":"そります","ukrainian":"голити","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-44-52","kanji":"髭をそります","kana":"ひげをそります","ukrainian":"голити бороду","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-44-53","kanji":"顔をそります","kana":"かおをそります","ukrainian":"голити обличчя","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-44-54","kanji":"分けます","kana":"わけます","ukrainian":"розділяти","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-44-55","kanji":"髪を分けます","kana":"かみをわけます","ukrainian":"розділяти волосся на проділ","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-44-56","kanji":"肩","kana":"かた","ukrainian":"плече","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-44-57","kanji":"眉","kana":"まゆ","ukrainian":"брова","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-44-58","kanji":"","kana":"ボブ","ukrainian":"боб, коротка зачіска","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-44-59","kanji":"","kana":"レイヤーカット","ukrainian":"стрижка шарами","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-44-60","kanji":"","kana":"ソバージュ","ukrainian":"дрібна завивка","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-44-61","kanji":"","kana":"おかっぱ","ukrainian":"каре","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-44-62","kanji":"三つ編み","kana":"みつあみ","ukrainian":"косички, заплетене волосся","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-44-63","kanji":"","kana":"ポニーテール","ukrainian":"хвіст","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-44-64","kanji":"丸刈り","kana":"まるがり","ukrainian":"дуже коротка стрижка, «їжак»","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-44-65","kanji":"長髪","kana":"ちょうはつ","ukrainian":"довге волосся","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-44-66","kanji":"","kana":"リーゼント","ukrainian":"кок, зачіска з піднятим назад волоссям","verbGroup":"","hint":"","section":"main","source":"table"}
       ]
     },
     {
@@ -3133,7 +3200,38 @@
         {"id":"mnn-45-31","kanji":"回答","kana":"かいとう","ukrainian":"відповідь","verbGroup":"","hint":"","section":"reading","source":"textbook"},
         {"id":"mnn-45-32","kanji":"鳴ります","kana":"なります","ukrainian":"дзвонити, лунати","verbGroup":"I","hint":"","section":"reading","source":"textbook"},
         {"id":"mnn-45-33","kanji":"","kana":"セットします","ukrainian":"встановити, поставити","verbGroup":"III","hint":"","section":"reading","source":"textbook"},
-        {"id":"mnn-45-34","kanji":"","kana":"それでも","ukrainian":"проте, однак, навіть у такому разі","verbGroup":"","hint":"","section":"reading","source":"textbook"}
+        {"id":"mnn-45-34","kanji":"","kana":"それでも","ukrainian":"проте, однак, навіть у такому разі","verbGroup":"","hint":"","section":"reading","source":"textbook"},
+        {"id":"mnn-45-35","kanji":"事故に遭います","kana":"じこにあいます","ukrainian":"потрапити в аварію, зіткнутися з нещасним випадком","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-45-36","kanji":"贈り物をします","kana":"おくりものをします","ukrainian":"робити подарунок","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-45-37","kanji":"一万円札","kana":"いちまんえんさつ","ukrainian":"банкнота в 10 000 єн","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-45-38","kanji":"非常の場合","kana":"ひじょうのばあい","ukrainian":"у разі надзвичайної ситуації","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-45-39","kanji":"場合","kana":"ばあい","ukrainian":"випадок, ситуація","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-45-40","kanji":"備え","kana":"そなえ","ukrainian":"підготовка, готовність","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-45-41","kanji":"消火器","kana":"しょうかき","ukrainian":"вогнегасник","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-45-42","kanji":"備えます","kana":"そなえます","ukrainian":"підготувати, мати напоготові","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-45-43","kanji":"非常用持ち出し袋","kana":"ひじょうようもちだしぶくろ","ukrainian":"тривожна сумка, сумка з необхідними речами","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-45-44","kanji":"地域","kana":"ちいき","ukrainian":"район, місцевість","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-45-45","kanji":"避難場所","kana":"ひなんばしょ","ukrainian":"місце евакуації, пункт укриття","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-45-46","kanji":"確認します","kana":"かくにんします","ukrainian":"перевіряти, підтверджувати","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-45-47","kanji":"知人","kana":"ちじん","ukrainian":"знайомий","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-45-48","kanji":"友人","kana":"ゆうじん","ukrainian":"друг","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-45-49","kanji":"連絡先","kana":"れんらくさき","ukrainian":"контакт, контактні дані","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-45-50","kanji":"始末","kana":"しまつ","ukrainian":"упорядкування, приведення до ладу; ліквідація","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-45-51","kanji":"戸","kana":"と","ukrainian":"двері","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-45-52","kanji":"確保します","kana":"かくほします","ukrainian":"забезпечувати, гарантувати","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-45-53","kanji":"慌てて","kana":"あわてて","ukrainian":"поспіхом, у паніці","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-45-54","kanji":"飛び出します","kana":"とびだします","ukrainian":"вибігати, вискакувати","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-45-55","kanji":"","kana":"もぐります","ukrainian":"залізати під щось; пірнати","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-45-56","kanji":"収まります","kana":"おさまります","ukrainian":"вщухати, закінчуватися","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-45-57","kanji":"崩れ","kana":"くずれ","ukrainian":"обвал, зсув","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-45-58","kanji":"崖崩れ","kana":"がけくずれ","ukrainian":"обвал схилу","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-45-59","kanji":"津波","kana":"つなみ","ukrainian":"цунамі","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-45-60","kanji":"注意","kana":"ちゅうい","ukrainian":"увага, обережність","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-45-61","kanji":"避難します","kana":"ひなんします","ukrainian":"евакуюватися","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-45-62","kanji":"気象情報","kana":"きしょうじょうほう","ukrainian":"метеорологічна інформація, прогноз погоди","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-45-63","kanji":"家の周り","kana":"いえのまわり","ukrainian":"територія навколо дому","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-45-64","kanji":"点検","kana":"てんけん","ukrainian":"перевірка, огляд","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-45-65","kanji":"緊急食品","kana":"きんきゅうしょくひん","ukrainian":"продукти на випадок надзвичайної ситуації","verbGroup":"","hint":"","section":"main","source":"table"}
       ]
     },
     {
@@ -3173,7 +3271,8 @@
         {"id":"mnn-46-29","kanji":"一部分","kana":"いちぶぶん","ukrainian":"(одна) частина","verbGroup":"","hint":"","section":"reading","source":"textbook"},
         {"id":"mnn-46-30","kanji":"入力します","kana":"にゅうりょくします","ukrainian":"вводити (у комп’ютер)","verbGroup":"III","hint":"","section":"reading","source":"textbook"},
         {"id":"mnn-46-31","kanji":"秒","kana":"びょう","ukrainian":"секунда","verbGroup":"","hint":"","section":"reading","source":"textbook"},
-        {"id":"mnn-46-32","kanji":"出ます","kana":"でます","ukrainian":"виходити [книжка виходить з друку]","verbGroup":"II","hint":"[ほんが～]","section":"reading","source":"textbook"}
+        {"id":"mnn-46-32","kanji":"出ます","kana":"でます","ukrainian":"виходити [книжка виходить з друку]","verbGroup":"II","hint":"[ほんが～]","section":"reading","source":"textbook"},
+        {"id":"mnn-46-33","kanji":"バスが出ます","kana":"バスがでます","ukrainian":"автобус відправляється","verbGroup":"","hint":"","section":"main","source":"table"}
       ]
     },
     {
@@ -3218,7 +3317,29 @@
         {"id":"mnn-47-34","kanji":"","kana":"ホルモン","ukrainian":"гормон","verbGroup":"","hint":"","section":"reading","source":"textbook"},
         {"id":"mnn-47-35","kanji":"化粧品","kana":"けしょうひん","ukrainian":"косметика","verbGroup":"","hint":"","section":"reading","source":"textbook"},
         {"id":"mnn-47-36","kanji":"調べ","kana":"しらべ","ukrainian":"дослідження","verbGroup":"","hint":"","section":"reading","source":"textbook"},
-        {"id":"mnn-47-37","kanji":"化粧","kana":"けしょう","ukrainian":"макіяж (～を します – робити макіяж)","verbGroup":"","hint":"","section":"reading","source":"textbook"}
+        {"id":"mnn-47-37","kanji":"化粧","kana":"けしょう","ukrainian":"макіяж (～を します – робити макіяж)","verbGroup":"","hint":"","section":"reading","source":"textbook"},
+        {"id":"mnn-47-38","kanji":"人が集まります","kana":"ひとがあつまります","ukrainian":"люди збираються","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-47-39","kanji":"人が別れます","kana":"ひとがわかれます","ukrainian":"люди розлучаються, розстаються","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-47-40","kanji":"音がします","kana":"おとがします","ukrainian":"чути звук, звучати","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-47-41","kanji":"声がします","kana":"こえがします","ukrainian":"чути голос, лунати","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-47-42","kanji":"味がします","kana":"あじがします","ukrainian":"мати смак, смакувати","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-47-43","kanji":"","kana":"においがします","ukrainian":"мати запах, пахнути","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-47-44","kanji":"傘を差します","kana":"かさをさします","ukrainian":"розкривати парасольку","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-47-45","kanji":"","kana":"ザーザー","ukrainian":"шум сильного дощу, дощ ллє як з відра","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-47-46","kanji":"","kana":"ピューピュー","ukrainian":"свист вітру","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-47-47","kanji":"","kana":"ゴロゴロ","ukrainian":"гуркіт грому; валятися без діла","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-47-48","kanji":"","kana":"ワンワン","ukrainian":"гав-гав","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-47-49","kanji":"","kana":"ニャーニャー","ukrainian":"няв-няв","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-47-50","kanji":"","kana":"カーカー","ukrainian":"кар-кар","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-47-51","kanji":"","kana":"げらげら","ukrainian":"реготати","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-47-52","kanji":"","kana":"しくしく","ukrainian":"тихо плакати, хникати","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-47-53","kanji":"","kana":"きょろきょろ","ukrainian":"озиратися, дивитися в різні боки","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-47-54","kanji":"","kana":"ぱくぱく","ukrainian":"їсти великими шматками, ласувати","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-47-55","kanji":"","kana":"ぐうぐう","ukrainian":"міцно спати, хропіти","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-47-56","kanji":"","kana":"すらすら","ukrainian":"легко, вільно, швидко","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-47-57","kanji":"","kana":"ざらざら","ukrainian":"шершавий, грубий на дотик","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-47-58","kanji":"","kana":"べたべた","ukrainian":"липкий","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-47-59","kanji":"","kana":"つるつる","ukrainian":"гладкий, слизький","verbGroup":"","hint":"","section":"main","source":"table"}
       ]
     },
     {
@@ -3258,7 +3379,8 @@
         {"id":"mnn-48-29","kanji":"姿","kana":"すがた","ukrainian":"вигляд, постать","verbGroup":"","hint":"","section":"reading","source":"textbook"},
         {"id":"mnn-48-30","kanji":"心","kana":"こころ","ukrainian":"серце, душа","verbGroup":"","hint":"","section":"reading","source":"textbook"},
         {"id":"mnn-48-31","kanji":"","kana":"とらえます","ukrainian":"спіймати","verbGroup":"II","hint":"","section":"reading","source":"textbook"},
-        {"id":"mnn-48-32","kanji":"","kana":"～に とって","ukrainian":"для ~, з погляду ~","verbGroup":"","hint":"","section":"reading","source":"textbook"}
+        {"id":"mnn-48-32","kanji":"","kana":"～に とって","ukrainian":"для ~, з погляду ~","verbGroup":"","hint":"","section":"reading","source":"textbook"},
+        {"id":"mnn-48-33","kanji":"自由に","kana":"じゅうに","ukrainian":"вільно","verbGroup":"","hint":"","section":"main","source":"table"}
       ]
     },
     {
@@ -3306,7 +3428,10 @@
         {"id":"mnn-49-37","kanji":"お持ちです","kana":"おもちです","ukrainian":"мати (шанобливий еквівалент もって います)","verbGroup":"","hint":"","section":"reading","source":"textbook"},
         {"id":"mnn-49-38","kanji":"作曲","kana":"さっきょく","ukrainian":"твір (музичний), музична композиція","verbGroup":"","hint":"","section":"reading","source":"textbook"},
         {"id":"mnn-49-39","kanji":"活動","kana":"かつどう","ukrainian":"діяльність","verbGroup":"","hint":"","section":"reading","source":"textbook"},
-        {"id":"mnn-49-40","kanji":"","kana":"それでは","ukrainian":"тоді, отож","verbGroup":"","hint":"","section":"reading","source":"textbook"}
+        {"id":"mnn-49-40","kanji":"","kana":"それでは","ukrainian":"тоді, отож","verbGroup":"","hint":"","section":"reading","source":"textbook"},
+        {"id":"mnn-49-41","kanji":"会社に勤めます","kana":"かいしゃに つとめます","ukrainian":"працювати у компанії, в офісі","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-49-42","kanji":"椅子に掛けます","kana":"いすに かけます","ukrainian":"сідати на стілець","verbGroup":"","hint":"","section":"main","source":"table"},
+        {"id":"mnn-49-43","kanji":"銀行に寄ります","kana":"ぎんこうに よります","ukrainian":"зайти в банк","verbGroup":"","hint":"","section":"main","source":"table"}
       ]
     },
     {
