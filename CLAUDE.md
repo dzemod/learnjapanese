@@ -16,7 +16,7 @@
   - `verbGroup` — `"I"`, `"II"`, `"III"` or `""`
   - `hint` — usage hint in square brackets as written, e.g. `"[じかんに～]"`, else `""`
   - `section` — `"main"`, `"dialogue"` (◊ 会話 ◊), `"reading"` (読み物)
-  - `source` — `"textbook"` or `"my"`
+  - `source` — `"textbook"`, `"my"` or `"table"` (words imported from the vocabulary spreadsheet into `mnn-01`…`mnn-50`; the save API keeps it — test `node tools/test-save-set.mjs`)
   - optional `"check": true` = word from OCR / auto-generated reading that I still need to check (shown with a «перевірити» badge)
 - Ids: set ids are lowercase slugs (`mnn-01`, `my-…`); card ids `<setId>-<n>`; never reuse or renumber ids (browser progress is keyed by `setId/cardId`).
 - Keep the file layout: one card per line (same format the save API writes). Validate before committing:

@@ -10,6 +10,8 @@ const BRANCH = process.env.GITHUB_BRANCH || 'main';
 const FILE = 'site/data/sets.json';
 const KANJI_FILE = 'site/data/kanji.json';
 const MAX_CARDS = 3000;
+// word sources kept as they are; anything else becomes "my" ("table" = words imported from the vocabulary spreadsheet)
+const CARD_SOURCES = ['textbook', 'table', 'my'];
 
 function gh(path, opts = {}) {
   return fetch(`https://api.github.com/repos/${REPO}/${path}`, {
@@ -59,7 +61,7 @@ function cleanSet(s) {
         kanji: str(c.kanji), kana: str(c.kana), ukrainian: str(c.ukrainian),
         verbGroup: ['I', 'II', 'III'].includes(c.verbGroup) ? c.verbGroup : '',
         hint: str(c.hint, 200), section: ['main', 'dialogue', 'reading'].includes(c.section) ? c.section : 'main',
-        source: c.source === 'textbook' ? 'textbook' : 'my',
+        source: CARD_SOURCES.includes(c.source) ? c.source : 'my',
       };
       if (c.check) card.check = true;
       return card;

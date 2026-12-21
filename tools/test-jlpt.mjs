@@ -41,6 +41,7 @@ ok(J.jlptChip(3).includes('N3') && J.jlptChip(0) === '', 'chip HTML');
 const sets = JSON.parse(fs.readFileSync(path.join(ROOT, 'site/data/sets.json'), 'utf8')).sets.filter(s => /^mnn-/.test(s.id));
 let cards = 0, hit = 0, n5 = new Set();
 for (const s of sets) for (const c of s.cards) {
+  if (c.source === 'table') continue; // words from the vocabulary spreadsheet (many phrases) are not textbook words
   cards++;
   const key = J.wordKey(c.kanji || c.kana, c.kanji ? c.kana : '', c.verbGroup);
   if (key) { hit++; if (data.w[5].includes(key)) n5.add(key); }
