@@ -32,13 +32,17 @@ export const cleanForm = s => String(s || '').replace(/\s*[（(][^）)]*[）)]/g
 
 const seen = new Set(), w = {};
 let dropped = 0;
+const fixedSuru = [];
 for (const n of [5, 4, 3, 2, 1]) {
   const rows = csv(fs.readFileSync(path.join(SRC, `n${n}.csv`), 'utf8'));
   const head = rows.shift();
   const ie = head.indexOf('expression'), ir = head.indexOf('reading');
   w[n] = [];
   for (const r of rows) {
-    const e = cleanForm(r[ie]), rd = cleanForm(r[ir]) || e;
+    const e = cleanForm(r[ie]);
+    let rd = cleanForm(r[ir]) || e;
+    // a few nouns carry する in the reading only (生活|せいかつする) → reading of the noun (correction 2026-12-22)
+    if (/する$/.test(rd) && !/る$/.test(e)) { fixedSuru.push(`${e}|${rd}`); rd = rd.slice(0, -2); }
     if (!e) { dropped++; continue; }
     const key = `${e}|${rd}`;
     if (seen.has(key)) continue;
@@ -56,6 +60,7 @@ const out = {
   w, k,
 };
 fs.writeFileSync(path.join(ROOT, 'site/data/jlpt.json'), `{"source":${JSON.stringify(out.source)},"license":${JSON.stringify(out.license)},\n"w":{\n${Object.entries(w).map(([n, l]) => `"${n}":${JSON.stringify(l)}`).join(',\n')}\n},\n"k":${JSON.stringify(k)}}\n`);
+console.log('する removed from the reading:', fixedSuru.length, fixedSuru.join(' '));
 console.log('words', Object.fromEntries(Object.entries(w).map(([n, l]) => [`N${n}`, l.length])), 'dropped', dropped);
 console.log('kanji', Object.fromEntries(Object.entries(k).map(([n, s]) => [`N${n}`, [...s].length])));
 
