@@ -1,5 +1,6 @@
 // Browser QA of the JLPT levels (375 + 1280 px): #/jlpt page (5 levels, bars, counts follow jp.progress and
-// jp.kanjiWrite, lazy word lists, links to the dictionary), home entry, «N5» chips on lesson word rows, the kanji card
+// jp.kanjiWrite, lazy word lists, links to the dictionary), home entry, «N5 (sense)» badges on lesson word rows only
+// from data/jlpt-labels.json (もも and mnn-30-9 without), the source note, the kanji card
 // and the dictionary word / kanji pages, no horizontal scroll, no page errors.
 //   node tools/qa-jlpt.mjs   → screenshots in qa/jlpt/
 import fs from 'fs';
@@ -23,6 +24,7 @@ const noScroll = page => page.evaluate(() => document.documentElement.scrollWidt
 const go = (page, h) => page.evaluate(h => (location.hash = h), h);
 const sets = JSON.parse(fs.readFileSync(path.join(ROOT, 'site/data/sets.json'), 'utf8')).sets;
 const l1 = sets.find(s => s.id === 'mnn-01');
+const LABELS = JSON.parse(fs.readFileSync(path.join(ROOT, 'site/data/jlpt-labels.json'), 'utf8')).labels;
 
 for (const [kind, width, height] of [['phone', 375, 812], ['desktop', 1280, 860]]) {
   const T = s => `${kind}: ${s}`;
@@ -61,9 +63,36 @@ for (const [kind, width, height] of [['phone', 375, 812], ['desktop', 1280, 860]
   // chips: lesson rows, kanji card, dictionary
   await go(page, '#/set/mnn-05');
   await page.waitForSelector('.term-jp');
-  const rowChips = await page.locator('.term-jp .jlpt-chip').count();
-  ok(rowChips > 20, T('lesson 5 rows: JLPT chips'), String(rowChips));
+  // badges only from data/jlpt-labels.json: same cards, «N5 (sense)», one source note under the list
+  const want5 = Object.entries(LABELS).filter(([id]) => id.startsWith('mnn-05-'));
+  const got5 = await page.$$eval('.term[data-id]', rows => rows.filter(r => r.querySelector('.jl-lab')).map(r => r.dataset.id));
+  ok(got5.length === want5.length && want5.every(([id]) => got5.includes(id)), T('lesson 5: badges = labels file'), `${got5.length} / ${want5.length}`);
+  const [lid, lab] = want5.find(([, l]) => l.s);
+  const txt = (await page.textContent(`.term[data-id="${lid}"] .jl-lab`)).replace(/\s+/g, ' ').trim();
+  ok(txt === `N${lab.n} (${lab.s})`, T('badge text «N5 (sense)»'), txt);
+  ok(await page.locator('.term-list > .jl-src').count() === 1 && /Воллера \(CC BY\)/.test(await page.textContent('.term-list > .jl-src')), T('lesson 5: source note under the list'));
+  ok(await noScroll(page), T('lesson 5 with badges: no horizontal scroll'));
   await page.screenshot({ path: path.join(OUT, `lesson-${width}.png`) });
+  for (const [set, cid] of [['mnn-06', 'mnn-06-79'], ['mnn-30', 'mnn-30-9']]) {
+    await go(page, '#/set/' + set);
+    await page.waitForSelector(`.term[data-id="${cid}"]`);
+    ok(await page.locator(`.term[data-id="${cid}"] .jl-lab, .term[data-id="${cid}"] .jlpt-chip`).count() === 0, T(`${cid}: no level badge`));
+    const all = await page.$$eval('.term[data-id]', rows => rows.filter(r => r.querySelector('.jlpt-chip')).map(r => r.dataset.id));
+    ok(all.every(id => LABELS[id]), T(`${set}: every badge is in the labels file`), all.filter(id => !LABELS[id]).join(' '));
+  }
+  // study card (flashcards): a face with a badge has the source note under it, a face without has neither
+  await go(page, '#/set/mnn-05/flashcards');
+  await page.waitForSelector('.jp-big', { timeout: 15000 });
+  let seen = 0, mismatch = 0;
+  for (let i = 0; i < 12; i++) {
+    const [b, n] = await page.$eval('.jp-big', e => { const p = e.parentElement; return [!!p.querySelector('.jl-lab'), !!p.querySelector(':scope > .jl-src')]; });
+    if (b !== n) mismatch++;
+    if (b) seen++;
+    await page.keyboard.press('ArrowRight');
+    await page.waitForTimeout(120);
+  }
+  ok(seen > 0 && !mismatch, T('study cards: badge ⇔ source note under it'), `with badge ${seen}, mismatch ${mismatch}`);
+  await page.screenshot({ path: path.join(OUT, `study-${width}.png`) });
   await go(page, '#/kanji/k300-01/k300-001');
   await page.waitForSelector('.kc-facts');
   ok(/N5/.test(await page.textContent('.kc-facts')), T('kanji card: N5 chip'));
