@@ -73,7 +73,7 @@ for (const [id, l] of Object.entries(L)) {
   if (l.w !== w || l.r !== r) bad.push(`${id}: word/reading differ from the card`);
   if (!J.LEVELS.flatMap(n => data.w[n]).includes(l.e) || J.keyLevel(l.e) !== l.n) bad.push(`${id}: entry ${l.e} not on level N${l.n}`);
   if (J.strictKey(w, r, c.verbGroup) !== l.e) bad.push(`${id}: entry ${l.e} does not have the same form and reading`);
-  if (typeof l.s !== 'string' || l.s.length > 40 || /[A-Za-zыэъё]/.test(l.s) || /[()]/.test(l.s.replace(/\([^()]*\)/g, ''))) bad.push(`${id}: sense «${l.s}»`);
+  if (typeof l.s !== 'string' || l.s.length > 40 || /[A-Za-zыэъё]/.test(l.s) || /[()（）]/.test(l.s)) bad.push(`${id}: sense «${l.s}»`);
   if (!l.g) bad.push(`${id}: no English gloss`);
   const html = J.labelHTML(l);
   if (l.s ? !html.includes(` (${l.s})`) : /jl-sense/.test(html)) bad.push(`${id}: bracket text`);

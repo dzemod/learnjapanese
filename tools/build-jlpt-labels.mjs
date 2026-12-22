@@ -59,6 +59,7 @@ for (const f of fs.readdirSync(SDIR).filter(f => f.endsWith('.tsv')).sort()) {
     if (/[ыэъёЫЭЪЁ]/.test(s)) errors.push(`${at} non-Ukrainian letter «${s}»`);
     if (/'/.test(s)) errors.push(`${at} use ’ «${s}»`);
     if (s.length > 40) errors.push(`${at} sense over 40 characters «${s}»`);
+    if (/[()（）]/.test(s)) errors.push(`${at} no brackets inside a sense (it is shown in brackets) «${s}»`);
     sense.set(k, s.trim());
   });
 }
