@@ -1,5 +1,5 @@
 // «JLPT» page (#/jlpt): progress towards each level N5–N1 from data the site already has —
-//   words: the level lists (jlpt.js) matched with the cards of my lessons; known = lvl 2, learning = answered,
+//   words: the level lists (jlpt.js) matched with the cards of my lessons through the reviewed labels (cardLabel); known = lvl 2, learning = answered,
 //          «у ваших уроках» = in a lesson but not studied yet, the rest is not in my lessons (links to the dictionary);
 //   kanji: the level lists matched with the kanji books; status from the writing schedule jp.kanjiWrite
 //          (kanji-board.js levelOf: mastered = interval ≥ 3 weeks).
@@ -7,7 +7,7 @@ import { $$, esc, I } from './util.js';
 import { getSets, prog } from './store.js';
 import { loadKanji, books as kanjiBooks } from './kanji.js';
 import { levelOf } from './kanji-board.js';
-import { loadJlpt, jlptLists, wordKey, LEVELS } from './jlpt.js';
+import { loadJlpt, loadJlptLabels, jlptLists, cardLabel, LEVELS } from './jlpt.js';
 
 export const LEVEL_NAMES = { 5: 'початковий', 4: 'базовий', 3: 'середній', 2: 'вище середнього', 1: 'просунутий' };
 const lget = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } };
@@ -19,7 +19,7 @@ export function jlptProgress() {
   // best status of every list word among my cards
   const st = new Map();
   for (const s of getSets()) for (const c of s.cards) {
-    const key = wordKey(c.japanese, c.reading, c.verbGroup);
+    const key = cardLabel(c)?.e; // reviewed labels only (data/jlpt-labels.json)
     if (!key) continue;
     const p = prog(s.id, c.id);
     const v = p.lvl >= 2 ? 'known' : p.lvl >= 1 || p.c + p.w > 0 ? 'learning' : 'lesson';
@@ -50,7 +50,7 @@ const bar = (parts, total) => `<div class="jl-bar" role="img" aria-label="${part
 
 export async function jlptView(root) {
   root.innerHTML = '<div class="loading"><span class="sun pulse"></span></div>';
-  await Promise.all([loadJlpt(), loadKanji()]);
+  await Promise.all([loadJlpt(), loadJlptLabels(), loadKanji()]);
   const P = jlptProgress();
   root.innerHTML = `<div class="jlpt fade-in">
     <a class="back" href="#/">${I.back}<span>Головна</span></a>

@@ -1988,6 +1988,11 @@ button.kb-c:hover { outline: 2px solid var(--text); outline-offset: 1px; }
 .jl-chips .chip { font-size: .95rem; color: var(--text); }
 .jl-chips .chip small { margin-left: 4px; color: var(--muted); font-size: .72rem; }
 .meta .jlpt-chip { margin-left: 2px; }
+.meta > .jl-lab { display: inline-flex; align-items: center; gap: 0; padding: 0 8px 0 0; }
+.jl-lab .jlpt-chip { margin: 0; }
+.jl-sense { color: var(--muted); white-space: normal; margin-left: 4px; }
+.jl-src { font-size: .7rem; color: var(--muted); margin-top: 6px; text-align: center; }
+.term-list > .jl-src { text-align: left; margin: 10px 4px 0; }
 
 /* Dictionary example sentences (Tatoeba) */
 .dc-ex .sec-title { margin-bottom: 10px; }

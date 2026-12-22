@@ -6,6 +6,7 @@ import {
   mostMissed, dueCards, saveOpts, backupData, restoreBackup, setsExport, localChangeCount, streak, syncAll, onSync,
 } from './store.js';
 import { MODES, faceHTML, metaHTML } from './modes.js';
+import { cardLabel, LABEL_NOTE } from './jlpt.js';
 import { todayPanel } from './today.js';
 import { mountWeekCard } from './week-view.js';
 import { openAnkiDialog } from './anki.js';
@@ -273,7 +274,7 @@ export function setView(root, id, api) {
       const sec = !gojuon && c.section && c.section !== lastSec && sectionName[c.section] ? `<div class="term-sec">◊ ${sectionName[c.section]} ◊</div>` : '';
       if (c.section) lastSec = c.section;
       return sec + (editing === c.id ? `<div class="term editing" data-id="${esc(c.id)}"><div class="inline-form"></div></div>` : rowHTML(c));
-    }).join('') : `<p class="muted center">${termFilter === 'star' ? 'Немає позначених слів — натисніть ★ на важких.' : termFilter === 'check' ? 'Усі слова перевірено ✓' : 'Немає слів.'}</p>`;
+    }).join('') + (cs.some(cardLabel) ? `<p class="jl-src">${LABEL_NOTE}</p>` : '') : `<p class="muted center">${termFilter === 'star' ? 'Немає позначених слів — натисніть ★ на важких.' : termFilter === 'check' ? 'Усі слова перевірено ✓' : 'Немає слів.'}</p>`;
     if (editing) {
       const c = set.cards.find(k => k.id === editing);
       const slot = $(`.term.editing .inline-form`, list);

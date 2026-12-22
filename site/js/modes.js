@@ -1,5 +1,5 @@
 import { $, $$, esc, shuffle, speakCard, speakCardAuto, autoSpeakOn, setAutoSpeak, stopSpeech, check, I, onSwipe, justSwiped, isTyping, sizeClass, toast } from './util.js';
-import { wordLevel, jlptChip } from './jlpt.js';
+import { cardLabel, labelHTML, LABEL_NOTE } from './jlpt.js';
 import { pitchOf, pitchHTML } from './pitch.js';
 import { openWordModal } from './edit.js';
 import { state, getSet, prog, record, toggleStar, saveOpts, studyCards, difficultCards, dueCards, getBest, setBest } from './store.js';
@@ -29,8 +29,8 @@ export function metaHTML(c) {
   if (c.verbGroup) bits.push(`<span class="vg">гр. ${esc(c.verbGroup)}</span>`);
   const pt = pitchHTML(pitchOf(c.japanese, c.reading, c.verbGroup));
   if (pt) bits.push(pt);
-  const n = wordLevel(c.japanese, c.reading, c.verbGroup);
-  if (n) bits.push(jlptChip(n));
+  const jl = cardLabel(c); // level badge only from the reviewed data/jlpt-labels.json
+  if (jl) bits.push(labelHTML(jl));
   return bits.length ? `<div class="meta">${bits.join('')}</div>` : '';
 }
 export const answerText = (c, side = ansSide()) => (side === 'ja' ? c.japanese : c.ukrainian);
@@ -48,7 +48,7 @@ export const kunHTML = r => { const [a, b] = String(r).split(/[-.]/); return b !
 export function faceHTML(card, side) {
   if (card.kind === 'kanji') return side === 'ja' ? `<div class="jp-big kanji-face" lang="ja">${esc(card.japanese)}</div>` : kanjiBackHTML(card);
   if (side === 'ja')
-    return `<div class="jp-big ${sizeClass(card.japanese)}" lang="ja">${esc(card.japanese)}</div>${hasReading(card) ? `<div class="reading" lang="ja">${esc(rd(card))}</div>` : ''}${metaHTML(card)}`;
+    return `<div class="jp-big ${sizeClass(card.japanese)}" lang="ja">${esc(card.japanese)}</div>${hasReading(card) ? `<div class="reading" lang="ja">${esc(rd(card))}</div>` : ''}${metaHTML(card)}${cardLabel(card) ? `<div class="jl-src">${LABEL_NOTE}</div>` : ''}`;
   return `<div class="uk-big ${sizeClass(card.ukrainian)}">${esc(card.ukrainian)}</div>`;
 }
 function optionHTML(c, side) {
