@@ -23,19 +23,20 @@ const srv = http.createServer((q, r) => {
 }).listen(PORT);
 
 const browser = await chromium.launch({ executablePath: process.env.QA_CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe' });
-const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+const errors = [], fails = [];
+// independent parts run side by side, each in its own browser context (own storage)
+async function part(run) {
+const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } }), page = await ctx.newPage();
 // stub speech: count calls, never actually talk
 await page.addInitScript(() => {
   window.__spoken = [];
   const ss = window.speechSynthesis;
   ss.speak = u => { window.__spoken.push({ text: u.text, at: location.hash }); setTimeout(() => u.onend?.(), 50); };
 });
-const errors = [];
 page.on('pageerror', e => errors.push(e.message));
 page.on('dialog', d => d.dismiss().catch(() => {}));
 const wait = ms => page.waitForTimeout(ms);
 const spoken = () => page.evaluate(() => window.__spoken.splice(0));
-const fails = [];
 const expectSilent = async label => { const s = await spoken(); if (s.length) fails.push(`${label}: spoke ${s.length}× (${s.map(x => x.text).join(', ')})`); else console.log('silent ✓', label); };
 const go = async h => { await page.evaluate(x => (location.hash = x), h); await wait(700); };
 const press = async k => { await page.keyboard.press(k); await wait(250); };
@@ -44,18 +45,26 @@ const click = async sel => { const el = await page.$(sel); if (el) { await el.cl
 await page.goto(`http://localhost:${PORT}/`, { waitUntil: 'networkidle' });
 await wait(800);
 await expectSilent('home load');
-for (const h of ['#/grammar', '#/grammar/1', '#/grammar/30', '#/kanji', '#/kanji/k300-01', '#/kanji/k300-01/k300-001', '#/kanji/k700-01', '#/exam', '#/set/mnn-01']) { await go(h); await page.mouse.move(400, 400); await page.mouse.wheel(0, 600); await wait(300); await expectSilent('visit ' + h); }
+await run({ page, wait, spoken, expectSilent, go, press, click });
+await ctx.close();
+}
+
+await Promise.all([
+part(async ({ page, wait, expectSilent, go, press }) => {
+for (const h of ['#/grammar', '#/grammar/1', '#/grammar/30', '#/kanji', '#/kanji/k300-01', '#/kanji/k300-01/k300-001', '#/kanji/k700-01', '#/exam', '#/set/mnn-01', '#/jlpt/test', '#/keigo', '#/kanji/similar']) { await go(h); await page.mouse.move(400, 400); await page.mouse.wheel(0, 600); await wait(300); await expectSilent('visit ' + h); }
 
 // kanji card: next/previous with arrows
 await go('#/kanji/k300-01/k300-001'); await press('ArrowRight'); await press('ArrowRight'); await press('ArrowLeft'); await press('Escape');
 await expectSilent('kanji card arrows + close');
+}),
 
-for (const set of ['mnn-01', 'k300-01', 'k300-01-w']) {
+...['mnn-01', 'k300-01', 'k300-01-w'].flatMap(set => [part(async ({ wait, expectSilent, go, press, click }) => {
   await go(`#/set/${set}/flashcards`);
   for (let i = 0; i < 4; i++) { await press('Space'); await press('ArrowRight'); }
   await expectSilent(`${set} flashcards flip/next`);
   await click('[data-t="auto"]'); await wait(6500); await click('[data-t="auto"]');
   await expectSilent(`${set} flashcards autoplay (auto-voice off)`);
+}), part(async ({ page, wait, expectSilent, go, press, click }) => {
   for (const m of ['learn', 'write', 'test', 'match', 'listen']) {
     await go(`#/set/${set}/${m}`);
     for (let i = 0; i < 3; i++) {
@@ -66,9 +75,10 @@ for (const set of ['mnn-01', 'k300-01', 'k300-01-w']) {
     }
     await expectSilent(`${set} ${m} answering / next`);
   }
-}
+})]),
 
 // exam with every task type incl. listening
+part(async ({ page, wait, expectSilent, go, press, click }) => {
 await page.evaluate(() => localStorage.setItem('jp.examPresets.last', JSON.stringify({ name: '', part: 'all', from: 1, to: 50, mine: false, kanji: true, kbook: 'k300', kmode: 'lessons', kfrom: 1, kto: 3, krand: 30, types: ['l', 'p', 'w', 'k', 'tj'], count: 20, mock: false, timer: 0 })));
 await go('#/exam'); await click('[data-start]'); await wait(600);
 for (let q = 0; q < 20 && (await page.evaluate(() => location.hash.startsWith('#/exam/run'))); q++) {
@@ -78,8 +88,10 @@ for (let q = 0; q < 20 && (await page.evaluate(() => location.hash.startsWith('#
   await click('[data-next]');
 }
 await expectSilent('exam 20 questions incl. listening');
+}),
 
 // explicit actions DO speak
+part(async ({ page, wait, spoken, expectSilent, go, press, click }) => {
 const mustSpeak = async (label, fn) => { await fn(); const s = await spoken(); if (s.length !== 1) fails.push(`${label}: expected 1 utterance, got ${s.length}`); else console.log('speaks ✓', label, '→', s[0].text); };
 await go('#/set/mnn-01/flashcards'); await mustSpeak('flashcards speaker button', () => click('.fc-tools ~ * [data-say], [data-say]'));
 await mustSpeak('flashcards V key', () => press('v'));
@@ -97,6 +109,8 @@ await go('#/set/mnn-01/flashcards'); await click('[data-say]'); await press('v')
 await go('#/set/mnn-01/listen'); await click('[data-play]');
 await expectSilent('muted 🔇: speaker buttons');
 await go('#/'); await click('#sound-btn');
+}),
+]);
 
 await browser.close(); srv.close();
 if (errors.length) fails.push(...errors.map(e => 'pageerror: ' + e));
