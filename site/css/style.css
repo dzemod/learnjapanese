@@ -2013,3 +2013,37 @@ button.kb-c:hover { outline: 2px solid var(--text); outline-offset: 1px; }
 .pitch small { margin-left: 4px; padding: 0 4px; border-radius: 4px; background: var(--panel-3); color: var(--muted); font: 700 .65rem/1.4 var(--ui); align-self: center; }
 .dc-pitch { display: inline-flex; align-items: center; gap: 8px; }
 .dc-pitch .pitch { font-size: 1rem; }
+
+/* quiz.js, «Схожі канджі» (similar.js), «Ввічливість» (keigo.js) */
+.qz-card .q-label { margin-bottom: 10px; }
+.qz-prompt { display: grid; gap: 6px; justify-items: center; margin-bottom: 18px; }
+.qz-uk { font-size: 1.25rem; font-weight: 700; text-wrap: balance; }
+.qz-card .choices { max-width: 640px; margin: 0 auto; text-align: left; }
+.keigo [data-write] { margin: 0; }
+.keigo .check { margin-bottom: 12px; }
+.qz-card .q-foot { gap: 8px; }
+.qz-card .q-foot p { margin: 0; }
+.sim-gap { color: var(--red); }
+.choice .sim-opt { font-size: 2rem; line-height: 1.2; }
+.sim-g { padding: 14px 0; border-top: 1px solid var(--border); }
+.sim-g p { margin: 8px 0 0; }
+.sim-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.sim-k { display: grid; justify-items: center; align-content: start; gap: 2px; width: 92px; padding: 8px 6px; border: 1px solid var(--border); border-radius: 10px; background: var(--panel-2); color: inherit; }
+.sim-k:hover { border-color: var(--red); }
+.sim-k.on { border-color: var(--green); background: var(--green-bg); }
+.sim-k span { font-family: var(--jp); font-size: 2rem; line-height: 1.2; }
+.sim-k small { max-width: 100%; color: var(--muted); font-size: .75rem; line-height: 1.25; overflow-wrap: anywhere; }
+.kg-ja { font-family: var(--jp); font-size: 1.35rem; line-height: 1.7; }
+.kg-ja.sm { font-size: 1.15rem; }
+.kg-d { display: block; font-weight: 500; font-size: .82rem; }
+.qz-card .choice .opt-main.jp { font-size: 1.1rem; line-height: 1.6; }
+.kg-style { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 10px 0; border-top: 1px solid var(--border); }
+.kg-style span { grid-column: 1; }
+.kg-style a { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+.kg-table { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 0 24px; }
+.kg-verb { padding: 10px 0; border-top: 1px solid var(--border); }
+.kg-verb > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.kg-verb dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin: 6px 0 0; }
+.kg-verb dt { color: var(--muted); font-size: .82rem; }
+.kg-verb dd { margin: 0; }
+.qz-miss { padding: 10px 0; border-top: 1px solid var(--border); }

@@ -13,7 +13,7 @@ const SITE = path.join(ROOT, 'site');
 const require = createRequire(process.env.QA_MODULES ? path.join(process.env.QA_MODULES, 'x.js') : import.meta.url);
 const { chromium } = require('playwright-core');
 
-const files = [...fs.readdirSync(path.join(SITE, 'data')).map(f => 'data/' + f), ...fs.readdirSync(path.join(SITE, 'js')).map(f => 'js/' + f), 'index.html'];
+const files = [...fs.readdirSync(path.join(SITE, 'data')).filter(f => f.endsWith('.json')).map(f => 'data/' + f), ...fs.readdirSync(path.join(SITE, 'js')).map(f => 'js/' + f), 'index.html'];
 const where = new Map();
 for (const f of files) {
   for (const ch of fs.readFileSync(path.join(SITE, f), 'utf8')) {

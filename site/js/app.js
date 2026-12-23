@@ -19,6 +19,8 @@ import { readView } from './read.js';
 import { speakView } from './speak.js';
 import { dictView } from './dict.js';
 import { weekView } from './week-view.js';
+import { similarView } from './similar.js';
+import { keigoView } from './keigo.js';
 import { playView } from './games.js';
 import { jlptView } from './jlpt-view.js';
 import { loadJlpt, loadJlptLabels } from './jlpt.js';
@@ -76,6 +78,7 @@ async function route() {
   if (!parts.length) cleanup = homeView(app, api);
   else if (parts[0] === 'grammar') out(parts[1] ? grammarLesson(app, +parts[1], parts[2]) : grammarHome(app));
   else if (parts[0] === 'kanji' && parts[1] === 'print') out(kanjiPrintView(app, parts[2] || ''));
+  else if (parts[0] === 'kanji' && parts[1] === 'similar') { const v = await similarView(app, parts[2] || ''); if (my === routeNo) out(v); }
   else if (parts[0] === 'kanji' && parts[1] === 'board') out(kanjiBoardView(app, parts[2] || ''));
   else if (parts[0] === 'kanji' && parts[1] === 'write') out(kanjiWriteView(app, parts[2] || '', parts[3] || ''));
   else if (parts[0] === 'kanji') out(parts[1] ? kanjiLessonView(app, parts[1], parts[2]) : kanjiHome(app));
@@ -86,6 +89,7 @@ async function route() {
   else if (parts[0] === 'dict') { const v = await dictView(app, parts.slice(1)); if (my === routeNo) out(v); }
   else if (parts[0] === 'play') { const v = await playView(app, parts.slice(1)); if (my === routeNo) out(v); }
   else if (parts[0] === 'jlpt') { await jlptView(app); if (my !== routeNo) return; }
+  else if (parts[0] === 'keigo') { const v = await keigoView(app, parts[1] || ''); if (my === routeNo) out(v); }
   else if (parts[0] === 'read') readView(app);
   else if (parts[0] === 'speak') out(speakView(app));
   else if (parts[0] === 'drill') out(drillView(app, parts[1] || ''));
