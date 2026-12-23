@@ -72,7 +72,7 @@ function furiCheck(file, s, where) {
   if (KANJI.test(bare)) add(file, where, 'kanji-no-reading', s);
 }
 
-const files = ['site/data/sets.json', 'site/data/grammar.json', 'site/data/exam.json', 'site/data/exam-univ.json', 'site/data/kanji.json', 'site/data/kanji-similar.json', 'site/data/keigo.json', 'site/data/exam-presets.json'].filter(f => fs.existsSync(path.join(ROOT, f)));
+const files = ['site/data/sets.json', 'site/data/grammar.json', 'site/data/exam.json', 'site/data/exam-univ.json', 'site/data/kanji.json', 'site/data/kanji-similar.json', 'site/data/keigo.json', 'site/data/jlpt-mock.json', 'site/data/exam-presets.json'].filter(f => fs.existsSync(path.join(ROOT, f)));
 const counts = {};
 for (const f of files) {
   const { data, changed } = walkJSON(f);

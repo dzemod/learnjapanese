@@ -59,9 +59,13 @@ export function setAutoSpeak(on) { lsSet(AUTO_KEY, on ? '1' : '0'); document.dis
 let speaking = false;
 const setSpeaking = v => { if (speaking !== v) { speaking = v; document.dispatchEvent(new CustomEvent('kotoba:speaking', { detail: v })); } };
 export const isSpeaking = () => speaking;
+// running dialogue (speakLines): its number, its callback, its utterance
+let dialogue = 0, dialogueEnd = null, dialogueUtterance = null;
+function endDialogue(done) { dialogue++; const f = dialogueEnd; dialogueEnd = null; f?.(done); }
 
 export function speak(text, slow = false) {
   if (!hasTTS || !text || !soundOn()) return;
+  endDialogue(false);
   try {
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(String(text).replace(/[〜~]/g, ''));
@@ -73,7 +77,40 @@ export function speak(text, slow = false) {
     speechSynthesis.speak(u);
   } catch { /* ignore */ }
 }
+/** Can Japanese be spoken now? 'ok' | 'muted' (🔇 in the header) | 'none' (no speech or no Japanese voice). */
+export function speechState() {
+  if (!hasTTS) return 'none';
+  if (!voice) pickVoice();
+  return !voice ? 'none' : soundOn() ? 'ok' : 'muted';
+}
+/** A dialogue: [{ who: 'M' | 'F' | 'N', t }] — one utterance per line, speakers differ in pitch (and voice, if there are
+ *  two). onend(finished) — false when the speech failed or was stopped. Call only after a click. */
+export function speakLines(lines, onend = () => {}) {
+  if (speechState() !== 'ok') { onend(false); return; }
+  endDialogue(false);
+  speechSynthesis.cancel();
+  dialogueEnd = onend;
+  const my = dialogue, vs = speechSynthesis.getVoices().filter(v => /^ja([-_]|$)/i.test(v.lang));
+  const male = vs.find(v => /otoya|ichiro|keita|hattori|male/i.test(v.name) && !/female/i.test(v.name));
+  let i = 0;
+  const next = () => {
+    if (my !== dialogue) return;
+    if (i >= lines.length) { setSpeaking(false); endDialogue(true); return; }
+    const l = lines[i++], u = new SpeechSynthesisUtterance(l.t);
+    u.lang = 'ja-JP';
+    u.voice = l.who === 'M' && male ? male : voice;
+    u.pitch = l.who === 'M' ? (male ? 1 : 0.7) : l.who === 'F' ? 1.2 : 1;
+    u.rate = 0.9;
+    u.onend = () => setTimeout(next, 350);
+    u.onerror = () => { if (my === dialogue) { setSpeaking(false); endDialogue(false); } };
+    dialogueUtterance = u; // keeps the utterance alive (Chrome drops onend of collected ones)
+    speechSynthesis.speak(u);
+  };
+  setSpeaking(true);
+  next();
+}
 export function stopSpeech() {
+  endDialogue(false); // a running dialogue does not go on with its next line
   if (hasTTS) try { speechSynthesis.cancel(); } catch { /* ignore */ }
   setSpeaking(false);
 }

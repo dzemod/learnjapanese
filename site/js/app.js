@@ -23,6 +23,7 @@ import { similarView } from './similar.js';
 import { keigoView } from './keigo.js';
 import { playView } from './games.js';
 import { jlptView } from './jlpt-view.js';
+import { jlptMockView } from './jlpt-mock.js';
 import { loadJlpt, loadJlptLabels } from './jlpt.js';
 import { loadPitch } from './pitch.js';
 import { initPWA } from './pwa.js';
@@ -88,6 +89,7 @@ async function route() {
   else if (parts[0] === 'week') { await weekView(app, parts[1] || '0'); if (my !== routeNo) return; }
   else if (parts[0] === 'dict') { const v = await dictView(app, parts.slice(1)); if (my === routeNo) out(v); }
   else if (parts[0] === 'play') { const v = await playView(app, parts.slice(1)); if (my === routeNo) out(v); }
+  else if (parts[0] === 'jlpt' && parts[1] === 'test') { const v = await jlptMockView(app, parts[2] || ''); if (my === routeNo) out(v); }
   else if (parts[0] === 'jlpt') { await jlptView(app); if (my !== routeNo) return; }
   else if (parts[0] === 'keigo') { const v = await keigoView(app, parts[1] || ''); if (my === routeNo) out(v); }
   else if (parts[0] === 'read') readView(app);

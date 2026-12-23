@@ -56,6 +56,7 @@ export async function jlptView(root) {
     <a class="back" href="#/">${I.back}<span>Головна</span></a>
     <section class="hero"><div><p class="eyebrow" lang="ja">日本語能力試験</p><h1>Шлях до JLPT</h1>
       <p class="muted">Скільки слів і канджі кожного рівня ви вже знаєте — з ваших уроків і книжок канджі.</p></div></section>
+    <a class="drill-entry jm-entry" href="#/jlpt/test"><span class="mode-ic" lang="ja">試</span><span><b>Пробний JLPT</b><small>тести N5 і N4: слова, граматика, читання, аудіювання</small></span><span class="today-ach-go" aria-hidden="true">›</span></a>
     <div class="jl-legend small"><span><i class="k"></i>знаю / засвоєно</span><span><i class="l"></i>вчу / пишу</span><span><i class="b"></i>є у ваших уроках, ще не вчили</span><span><i></i>немає в уроках</span></div>
     ${LEVELS.map(n => {
       const { words: w, kanji: k } = P[n];
