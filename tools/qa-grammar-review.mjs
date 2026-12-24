@@ -129,6 +129,7 @@ for (const [kind, width, height] of [['phone', 320, 640], ['phone', 390, 844], [
   // only «Заповнити пропуск» → only particle / verb-form blanks
   await setConf(page, { types: ['fill'] }, '.g-review-l');
   await page.waitForSelector('.g-review-l [data-g-now]');
+  await page.waitForSelector('.g-review-slot .gm-offer', { state: 'detached', timeout: 4000 }).catch(() => {}); // the panel is redrawn after saving
   ok(!(await page.$('.g-review-slot .gm-offer')), T('mini-game off → no offer'));
   ok(/заповнити пропуск/.test(await page.textContent('[data-g-conf-line]')), T('panel shows the chosen types'));
   let S = await startNow(page, '.g-review-l');
@@ -256,6 +257,7 @@ for (const [kind, width, height] of [['phone', 320, 640], ['phone', 390, 844], [
   await page.click('.grc [data-save]');
   await page.waitForSelector('.modal.grc', { state: 'detached' });
   ok(/не збережуться|до перезавантаження/.test(await page.textContent('#toast')), 'blocked storage: save toast says not kept');
+  await page.waitForFunction(() => { const e = document.querySelector('.g-review-l [data-g-conf-line]'); return e && !/переклад з японської/.test(e.textContent); }, null, { timeout: 4000 }).catch(() => {});
   ok(!/переклад з японської/.test(await page.textContent('.g-review-l [data-g-conf-line]')), 'blocked storage: settings act for this page');
   ok(!errs.filter(e => !/blocked/.test(e)).length, 'blocked storage: no page errors', errs.join('\n'));
   await ctx.close();

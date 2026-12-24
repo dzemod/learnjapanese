@@ -18,10 +18,12 @@
 //
 // Screenshots + report go to qa/ (gitignored): qa/report.json, qa/report.md, qa/shots/{d,m}/*.png
 //   QA_BASE=<url> — test a deployed site instead of the local server (e.g. https://learnjapanese-site-two.vercel.app/).
+//     The live site has a password gate: put SITE_PASSWORD in the environment and the login cookie is added.
 //   QA_STEPS=<name,name,…> — run only these step names (e.g. kcard-k700-046,kmode-k300-15-flashcards).
 // Chrome: QA_CHROME=<path to chrome.exe> (default: Program Files Google Chrome).
 // KanjiVG: QA_KVG=<dir with the stroke SVGs> (default %TEMP%/claude-kvg if present) or QA_KVG=cdn for the real CDNs.
 import http from 'http';
+import { createHmac } from 'crypto';
 import fs from 'fs';
 import path from 'path';
 import { createRequire } from 'module';
@@ -291,6 +293,7 @@ const ALLOWED = ['manrope', 'noto serif jp'];
 
 async function makePage(kind) {
   const ctx = await browser.newContext(kind === 'd' ? { viewport: { width: 1920, height: 1080 } } : { viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
+  if (process.env.QA_BASE && process.env.SITE_PASSWORD) await ctx.addCookies([{ name: 'jp_auth', value: createHmac('sha256', process.env.SITE_PASSWORD).update('jp-auth-v1').digest('hex'), url: process.env.QA_BASE, httpOnly: true, secure: true, sameSite: 'Strict' }]);
   // KanjiVG stroke files from a local copy (QA_KVG, default %TEMP%/claude-kvg when it exists): thousands of files in
   // one run hit the CDNs' rate limits (HTTP 403) and the writing mode then times out — that measures the CDN, not the site.
   // QA_KVG=cdn uses the real CDNs.
