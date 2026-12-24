@@ -30,7 +30,7 @@ for (const [kind, width, height] of [['phone', 375, 812], ['desktop', 1280, 860]
   const errs = [];
   page.on('pageerror', e => errs.push(String(e.stack || e).slice(0, 600)));
   await page.goto(BASE + '#/', { waitUntil: 'networkidle' });
-  await page.click('.drill-entry');
+  await page.click('.drill-entry[href="#/drill"]');
   await page.waitForSelector('.dr-setup');
   ok(await noScroll(page), T('setup: no horizontal scroll'));
   // lesson range 20 → forms te, nai, dict, ta, nakatta only

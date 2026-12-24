@@ -2,6 +2,8 @@
 import assert from 'assert';
 import fs from 'fs';
 import { parseDiary, cardFrom, mergeDiary, visible, topicOf, TOPICS, diaryMessages } from '../site/js/diary-core.js';
+import { latinToKana } from '../site/js/sent-kana.js';
+import { preKana, checkSentence } from '../site/js/sentcheck.js';
 import { buildSearch, search, normQ } from '../site/js/search-core.js';
 let n = 0; const ok = (c, m) => { assert(c, m); n++; };
 const good = 'S ||| きのう 学校に いきます。 ||| きのう学校に行きました。 ||| きのうがっこうにいきました。 ||| Учора я ходив до школи. ||| Минулий час: ました.\n**S** ||| たのしかったです ||| たのしかったです。 ||| たのしかったです。 ||| Було весело. ||| OK\nN ||| Гарний запис! ||| Порада: пишіть щодня.';
@@ -13,6 +15,12 @@ ok(cardFrom(r.s[0]).reading === 'きのうがっこうにいきました。' && 
 ok(topicOf('2026-12-24') !== topicOf('2026-12-25') && new Set(TOPICS).size === TOPICS.length && diaryMessages('x')[1].content.includes('ENTRY\nx\nEND'), 'topics');
 const a = [{ id: 'a', at: 1, day: '2026-01-01', text: 'x' }, { id: 'b', at: 5, day: '2026-01-02', text: 'y' }], b = [{ id: 'a', at: 9, day: '2026-01-01', off: true }, null];
 ok(JSON.stringify(mergeDiary(a, b)) === JSON.stringify(mergeDiary(b, a)) && visible(mergeDiary(a, b)).length === 1, 'sync: symmetric, deletion wins when newer');
+// dictation: every bank sentence is right as written (also with IMC, CD …) and in kana; romaji keeps Latin words
+const bank = JSON.parse(fs.readFileSync(new URL('../site/data/exam.json', import.meta.url), 'utf8')).lessons.flatMap(l => l.items).filter(i => i.t === 'ts');
+const bad = bank.filter(x => [x.k.map(t => t[0]).join(''), x.k.filter(t => t[2] !== 's').map(t => t[1] || t[0]).join('')].some(s => { const p = preKana(latinToKana(s, x.k, () => 'x'), [x.k]); return p.kanjiLeft || checkSentence(p.text, [x.k]).verdict !== 'ok'; }));
+ok(!bad.length, 'dictation: ' + bad.map(x => x.id));
+ok(latinToKana('mira-san ha imc no shain', [['IMC', 'IMC', 'n']], s => '<' + s.trim() + '>') === '<mira-san ha>IMC<no shain>', 'Latin words of the model are not romaji');
+ok(latinToKana('neko', [['猫', 'ねこ', 'n']], () => 'ねこ') === 'ねこ' && latinToKana('IMCです', [['IMC', 'IMC', 'n']], () => 'x') === 'IMCです', 'romaji / mixed text');
 const J = f => JSON.parse(fs.readFileSync(new URL('../site/data/' + f, import.meta.url), 'utf8'));
 const sets = J('sets.json').sets.map(s => ({ id: s.id, title: s.title, cards: s.cards.map(c => ({ id: c.id, japanese: c.kanji || c.kana, reading: c.kanji ? c.kana : '', ukrainian: c.ukrainian })) }));
 const ix = buildSearch({ sets, books: J('kanji.json').books, grammar: J('grammar.json').lessons });

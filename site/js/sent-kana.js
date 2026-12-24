@@ -12,3 +12,13 @@ export async function typedKana(given, models, onWait = () => {}) {
     return normJa(toks.map(t => (KANJI_RE.test(t.surface_form) ? t.reading || t.surface_form : t.surface_form)).join(''));
   } catch { return pre.text; /* compare without readings of unknown kanji */ } finally { off(); }
 }
+/** Latin letters → kana (toKana of wanakana): only an answer without any Japanese is romaji; Latin words of the model (IMC, CD) keep
+ *  their own reading. */
+export function latinToKana(given, model, toKana) {
+  if (!/[a-z]/i.test(given) || /[぀-ヿ㐀-鿿]/.test(given)) return given;
+  const s = given.normalize('NFKC').toLowerCase();
+  const own = new Map(model.filter(t => /[a-zａ-ｚ]/i.test(t[0])).map(t => [t[0].normalize('NFKC').toLowerCase(), t[1] || t[0]]));
+  if (!own.size) return toKana(s);
+  const words = [...own.keys()].sort((a, b) => b.length - a.length).map(w => w.replace(/[^a-z0-9]/g, '\\$&')).join('|');
+  return s.split(new RegExp(`(?<![a-z])(${words})(?![a-z])`)).map((x, n) => (n % 2 ? own.get(x) : x && toKana(x))).join('');
+}

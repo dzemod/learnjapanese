@@ -1,10 +1,10 @@
 // «Диктант» (#/dictation): listen to a textbook sentence and type it (kana, kanji or Latin letters); checked by sentcheck.js.
 // Sentences: exam bank t:"ts" of the chosen lessons (read-core.js textFromBank). Settings jp.dictation.conf. Speech only on click.
-import { $, $$, esc, I, speak, toast } from './util.js';
+import { $, $$, esc, I, JA, speak, toast } from './util.js';
 import { markStudied } from './store.js';
 import { textFromBank, plain } from './read-core.js';
 import { checkSentence } from './sentcheck.js';
-import { typedKana } from './sent-kana.js';
+import { typedKana, latinToKana } from './sent-kana.js';
 import { issueHTML, groupToks } from './exam.js';
 import { loadScript } from './importer.js';
 import { bump } from './achievements.js';
@@ -68,8 +68,8 @@ export function dictationView(root) {
     const finish = async given => {
       if (busy) return; busy = true;
       $$('form button, textarea', root).forEach(b => (b.disabled = true));
-      if (/[a-z]/i.test(given)) {
-        try { await loadScript(WK); given = window.wanakana.toKana(given.toLowerCase()); } catch { toast('Не вдалося завантажити перетворювач ромаджі'); }
+      if (/[a-z]/i.test(given) && !JA.test(given)) {
+        try { await loadScript(WK); given = latinToKana(given, s.toks, window.wanakana.toKana); } catch { toast('Не вдалося завантажити перетворювач ромаджі'); }
       }
       const kana = given ? await typedKana(given, [s.toks], t => (out.innerHTML = `<p class="muted small"><span class="spinner"></span> ${esc(t)}</p>`)) : '';
       if (!root.contains(inp)) return;

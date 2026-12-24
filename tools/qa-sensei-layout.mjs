@@ -149,6 +149,7 @@ for (const [width, height, phone] of [[390, 844, true], [1280, 800, false]]) {
   const T = s => `scroll ${width}px: ${s}`;
   const { ctx, page, errs } = await open(width, height, phone);
   for (const k of [1, 2]) await ask(page, `Запитання ${k}`, LONG(16, k));
+  await page.evaluate(async () => { for (let y = -1, same = 0, i = 0; same < 4 && i < 60; i++) { await new Promise(r => setTimeout(r, 100)); same = scrollY === y ? same + 1 : 0; y = scrollY; } }); // the page's own scroll to the reply is over
   // the learner reads somewhere in the middle
   const y0 = await page.evaluate(() => { scrollTo(0, Math.round((document.documentElement.scrollHeight - innerHeight) * 0.45)); return scrollY; });
   await page.waitForTimeout(300);
