@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0E0E0E">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Вхід — Kotoba 言葉</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E0E0E'/%3E%3Ccircle cx='32' cy='32' r='16' fill='%23C8102E'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Noto+Serif+JP:wght@700&display=swap">
+  <!-- Everything this page needs is inside it: all other files of the site are behind the password (middleware.js). -->
+  <style>
+    :root { --bg: #0E0E0E; --panel: #1A1A1A; --panel-2: #151515; --border: #2A2A2A; --border-2: #3A3A3A; --red: #C8102E; --text: #F5F1EA; --muted: #A39E96; --error: #FF6B81;
+      --ui: "Manrope", "Noto Serif JP", system-ui, -apple-system, "Segoe UI", sans-serif; color-scheme: dark; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 24px 16px; background: var(--bg); color: var(--text); font: 500 16px/1.5 var(--ui); -webkit-font-smoothing: antialiased; }
+    main { width: 100%; max-width: 380px; padding: 32px 24px; background: var(--panel); border: 1px solid var(--border); border-radius: 20px; }
+    .logo { display: flex; align-items: center; gap: 12px; margin: 0 0 28px; font-size: 1.5rem; font-weight: 700; line-height: 1.2; }
+    .sun { width: 22px; height: 22px; border-radius: 50%; background: var(--red); box-shadow: 0 0 18px rgba(200, 16, 46, .55); }
+    .logo small { font-size: .85rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+    label { display: block; margin-bottom: 8px; font-weight: 700; }
+    input, button { width: 100%; min-height: 50px; border-radius: 14px; font: inherit; }
+    input { padding: 0 16px; color: var(--text); background: var(--panel-2); border: 1px solid var(--border-2); }
+    button { margin-top: 16px; border: 0; background: var(--red); color: #fff; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .6; cursor: default; }
+    :focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+    #msg { min-height: 24px; margin: 12px 0 0; color: var(--error); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 class="logo"><span class="sun" aria-hidden="true"></span><span lang="ja">言葉</span><small>Kotoba</small></h1>
+    <form method="post" action="/api/login">
+      <label for="pw">Пароль</label>
+      <input id="pw" name="password" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" required autofocus>
+      <button>Увійти</button>
+      <p id="msg" role="alert"></p>
+    </form>
+    <noscript>Для входу потрібен JavaScript.</noscript>
+  </main>
+  <script>
+    (function () {
+      var form = document.querySelector('form'), input = document.getElementById('pw'), button = document.querySelector('button'), msg = document.getElementById('msg');
+      function open() { location.replace('/' + location.hash); } // the #/… page the visitor wanted
+      if (/[?&]error=config/.test(location.search)) msg.textContent = 'Пароль не налаштовано';
+      // Already logged in? After a click on a link from another site the browser does not send a SameSite=Strict cookie,
+      // so the gate leads here; a request from this page does send it.
+      else fetch('/index.html', { method: 'HEAD', redirect: 'manual', cache: 'no-store' }).then(function (r) { if (r.ok) open(); }, function () {});
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        button.disabled = true; msg.textContent = '';
+        fetch('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: input.value }) })
+          .then(function (r) { return r.json().then(function (j) { if (r.ok) return open(); msg.textContent = j.error || 'Не вдалося увійти. Спробуйте ще раз.'; input.select(); }); })
+          .catch(function () { msg.textContent = 'Не вдалося увійти. Перевірте з’єднання й спробуйте ще раз.'; })
+          .then(function () { button.disabled = false; });
+      });
+    })();
+  </script>
+</body>
+</html>
