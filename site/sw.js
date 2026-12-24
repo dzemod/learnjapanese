@@ -5,6 +5,8 @@
 //   CDN files: CACHE FIRST, downloaded once — Kuromoji + dictionary (≈ 18 MB, Перекладач; the worker also fills this
 //     cache), KanjiVG stroke files, wanakana, Google Fonts.
 //   Never cached: /api/ (save API), Puter.js and puter.com (AI, sync), MyMemory, anything not GET.
+//   Password gate (middleware.js): a redirect to /login.html is never stored as a site file, and it also empties the
+//     site cache, so a logged-out browser does not keep showing the site; the login page itself is never cached.
 //   Message { type: 'warm', urls } from the page: fetch and cache those site files (everything the app needs offline).
 const SITE = 'kotoba-site-v1';
 const CDN = 'kotoba-cdn-v1';
@@ -22,12 +24,13 @@ self.addEventListener('activate', e => e.waitUntil(
   caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('kotoba-') && !KEEP.includes(k)).map(k => caches.delete(k)))).then(() => self.clients.claim())
 ));
 
-const sameSite = url => url.origin === self.location.origin && !url.pathname.includes('/api/');
+const sameSite = url => url.origin === self.location.origin && !url.pathname.includes('/api/') && url.pathname !== '/login.html';
+const toLogin = res => res.type === 'opaqueredirect' || (res.redirected && new URL(res.url).pathname === '/login.html');
 const keyOf = url => { const u = new URL(url); u.search = ''; return u.href; };
 
 async function networkFirst(req, url) {
   const cache = await caches.open(SITE);
-  const net = fetch(req).then(res => { if (res.ok && res.type === 'basic') cache.put(keyOf(url), res.clone()); return res; });
+  const net = fetch(req).then(async res => { if (toLogin(res)) await caches.delete(SITE); else if (res.ok && res.type === 'basic') cache.put(keyOf(url), res.clone()); return res; });
   const timeout = new Promise(res => setTimeout(res, NET_TIMEOUT, null));
   try {
     const res = await Promise.race([net, timeout]);
@@ -59,6 +62,6 @@ self.addEventListener('message', e => {
   e.waitUntil(caches.open(SITE).then(cache => Promise.all(e.data.urls.slice(0, 200).map(async u => {
     const url = new URL(u, self.registration.scope);
     if (!sameSite(url)) return;
-    try { const res = await fetch(url.href, { cache: 'no-cache' }); if (res.ok) await cache.put(keyOf(url.href), res); } catch { /* offline now */ }
+    try { const res = await fetch(url.href, { cache: 'no-cache' }); if (res.ok && !toLogin(res)) await cache.put(keyOf(url.href), res); } catch { /* offline now */ }
   }))));
 });

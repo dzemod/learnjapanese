@@ -306,18 +306,24 @@ export const promptPassword = purpose => askPassword(purpose);
 export async function checkSyncConfigured() {
   try {
     const r = await fetch('api/save-set', { cache: 'no-store' });
-    const j = r.ok ? await r.json() : null;
+    state.sync.login = loggedOut(r);
+    const j = r.ok && !state.sync.login ? await r.json() : null;
     state.sync.configured = !!(j && j.configured);
   } catch { state.sync.configured = false; }
   emit();
   return state.sync.configured;
 }
 
+// the login of the site has expired (middleware.js) → the answer is the login page instead of JSON
+const LOGIN_MSG = 'Потрібно знову увійти: оновіть сторінку й введіть пароль сайту. Зміни збережено в цьому браузері.';
+const loggedOut = r => r.redirected && new URL(r.url).pathname === '/login.html';
+
 async function call(payload) {
   const r = await fetch('api/save-set', {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ ...payload, password: getPassword() }),
   });
+  if (loggedOut(r)) throw Object.assign(new Error(LOGIN_MSG), { code: 'login' });
   let j = {};
   try { j = await r.json(); } catch { /* not JSON */ }
   if (r.status === 404) throw Object.assign(new Error('Функція збереження недоступна (сайт відкрито локально або ще не задеплоєно на Vercel). Зміни збережено в цьому браузері.'), { code: 'not_configured' });
@@ -335,7 +341,7 @@ export async function syncAll({ interactive = true } = {}) {
   if (state.sync.busy) return { ok: false, saved: 0 };
   if (state.sync.configured !== true) await checkSyncConfigured();
   if (!state.sync.configured) {
-    state.sync.error = 'Збереження в GitHub ще не налаштоване — зміни збережено лише в цьому браузері (дивіться SETUP.md).';
+    state.sync.error = state.sync.login ? LOGIN_MSG : 'Збереження в GitHub ще не налаштоване — зміни збережено лише в цьому браузері (дивіться SETUP.md).';
     emit();
     return { ok: false, saved: 0, error: state.sync.error };
   }
