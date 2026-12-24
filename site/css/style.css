@@ -2120,3 +2120,60 @@ label.jm-opt:hover { border-color: var(--muted); }
 .ct-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 6px 12px; padding: 0 0 12px; }
 .ct-grid div { display: flex; gap: 8px; align-items: baseline; }
 .ct-grid small { min-width: 1.4em; text-align: right; }
+
+/* Weak spots + exam plan (weak.js, plan.js) */
+.wk-list { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 10px; }
+.wk-item { display: flex; align-items: center; gap: 14px; margin: 0; }
+.wk-main { flex: 1; min-width: 0; display: grid; gap: 6px; justify-items: start; }
+.wk-item h2 { font-size: 1.08rem; line-height: 1.4; overflow-wrap: anywhere; }
+.wk-item p { margin: 0; }
+.wk-tag { font-size: .76rem; font-weight: 700; color: #ff8a9b; }
+.wk-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.wk-chip { font-size: .95rem; color: var(--text); background: var(--panel-2); }
+@media (max-width: 599px) { .wk-item { flex-direction: column; align-items: stretch; } }
+.pl-tasks { list-style: none; margin: 10px 0; padding: 0; }
+.pl-task { display: flex; align-items: center; gap: 6px; border-top: 1px solid var(--border); }
+.pl-task:first-child { border-top: 0; }
+.pl-check { display: grid; place-items: center; width: 44px; height: 48px; margin-left: -10px; cursor: pointer; }
+.pl-check input { width: 20px; height: 20px; accent-color: var(--red); }
+.pl-task > a, .pl-task > button { flex: 1; min-width: 0; display: grid; gap: 1px; padding: 8px 0; text-align: left; background: none; border: 0; color: inherit; font: inherit; cursor: pointer; }
+.pl-task > a:hover b, .pl-task > button:hover b { text-decoration: underline; text-underline-offset: 4px; }
+.pl-task.done b { text-decoration: line-through; color: var(--muted); }
+.pl-card .stack-bar { margin: 10px 0 4px; }
+.pl-ok { color: var(--green); }
+.pl-day.now { border-color: var(--red); }
+.pl-form { display: grid; gap: 12px; }
+.pl-form .input[type="date"] { max-width: 220px; color-scheme: dark; }
+.pl-form .ex-range { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.pl-form .ex-range .input { width: 80px; }
+
+/* Dictation, diary, search (dictation.js, diary.js, search.js) */
+.dt-card { display: grid; gap: 14px; }
+.dt-card textarea, .di-form textarea { width: 100%; font-size: 1.15rem; line-height: 1.7; resize: vertical; }
+.dt-card .write-form { display: grid; gap: 10px; }
+.dt-ja { font-family: var(--jp); font-size: 1.35rem; line-height: 2.1; }
+.dt-out > * { margin: 0 0 10px; }
+.di-form { display: grid; gap: 10px; }
+.di-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.di-e header { display: flex; align-items: center; justify-content: space-between; }
+.di-res { list-style: none; margin: 6px 0 12px; padding: 0; }
+.di-res li { position: relative; padding: 10px 44px 10px 0; border-top: 1px solid var(--border); }
+.di-res li p { margin: 0 0 3px; }
+.di-res .icon-btn { position: absolute; right: 0; top: 8px; }
+.di-ja { font-family: var(--jp); font-size: 1.12rem; line-height: 1.8; overflow-wrap: anywhere; white-space: pre-line; }
+.di-old { font-family: var(--jp); color: var(--muted); text-decoration-color: var(--red); }
+.di-ok { color: var(--green); }
+.di-note { padding: 10px 12px; border-radius: 10px; background: var(--panel-2); }
+#search-btn { display: inline-grid; place-items: center; }
+.sr-h { margin: 4px 0 14px; }
+.sr-box { margin-bottom: 18px; }
+.sr-g ul { list-style: none; margin: 0; padding: 0; }
+.sr-g li { display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--border); }
+.sr-g li:first-child { border-top: 0; }
+.sr-g li > a { flex: 1; min-width: 0; padding: 9px 0; line-height: 1.5; overflow-wrap: anywhere; }
+.sr-ja { font-family: var(--jp); font-size: 1.12rem; }
+.sr-k { font-size: 1.7rem; vertical-align: middle; }
+.sr-uk, .sr-g li small { display: block; }
+.sr-g li > a:hover .sr-uk, .sr-g li > a:hover b { text-decoration: underline; text-underline-offset: 4px; }
+.sr .drill-entry { margin: 14px 0; }
+@media (max-width: 380px) { .topbar .streak-lbl { display: none; } }

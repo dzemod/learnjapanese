@@ -14,6 +14,8 @@
 //   time       jp.studyTime     { "YYYY-MM-DD": ms } → per day the larger value (daily goal)
 //   notes      jp.kanjiNotes    { kanjiId: { t, at } } → per kanji the newer note wins (an emptied note has t: "")
 //   grammar    jp.grammarSrs    { pointId: { due, ivl, ease, last, c, w, added } } → per point the newer answer (last) wins
+import { mergeDiary } from './diary-core.js';
+import { mergePlan } from './plan-core.js';
 import { mergeUnlocked } from './ach-rules.js';
 
 const obj = v => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
@@ -109,5 +111,7 @@ export function mergeAll(local, remote) {
     unlocked: mergeUnlocked(local.unlocked, remote.unlocked),
     notes: mergeNotes(local.notes, remote.notes),
     grammar: mergeProgress(local.grammar, remote.grammar), // grammar-srs.js: same rule as words
+    plan: mergePlan(local.plan, remote.plan), // exam plan: the later change wins
+    diary: mergeDiary(local.diary, remote.diary), // diary: per entry the later change wins
   };
 }

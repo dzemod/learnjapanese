@@ -513,7 +513,7 @@ export function setBest(id, t) { state.best[id] = t; save(K.best, state.best); }
 
 // ---------- Backup ----------
 // Other per-learner data kept in the backup: heatmap counts, kanji associations, achievements.
-const EXTRA_KEYS = [K.activity, K.time, K.goal, 'jp.kanjiNotes', 'jp.achievements', 'jp.ach.counts', 'jp.jlptMock.history'];
+const EXTRA_KEYS = [K.activity, K.time, K.goal, 'jp.kanjiNotes', 'jp.achievements', 'jp.ach.counts', 'jp.jlptMock.history', 'jp.plan', 'jp.diary', 'jp.pairs.stats', 'jp.counters.stats', 'jp.drill.stats', 'jp.similar.stats', 'jp.keigo.stats'];
 export function backupData() {
   return {
     app: 'kotoba', version: 2, exported: new Date().toISOString(),

@@ -8,8 +8,9 @@ import { state, getSets, markPresetsPending, registerPresetsPayload, syncAll, ma
 import { loadGrammar, grammarLessons } from './grammar.js';
 import { loadKanji, books as kanjiBooks, lessonWords } from './kanji.js';
 import { conjugate, explainConj, detectForm, FORMS, formsUpTo } from './conjugate.js';
-import { preKana, checkSentence, verdictOf, VERDICT, normJa, KANJI_RE } from './sentcheck.js';
-import { ensureTokenizer, tokenize, onTokProgress, tokProgressText } from './tokenizer.js';
+import { typedKana } from './sent-kana.js';
+import { checkSentence, VERDICT } from './sentcheck.js';
+import { ensureTokenizer } from './tokenizer.js';
 import { loadScript } from './importer.js';
 import { addAskButton, mountAskBlock, contextText, htmlText } from './ai-helper.js';
 import { playOfferHTML } from './games.js';
@@ -332,7 +333,7 @@ function qSent(it) {
   };
 }
 const ISSUE_ORDER = { particle: 0, form: 1, word: 2, missing: 3, extra: 4, order: 5, empty: 6 };
-function issueHTML(i) {
+export function issueHTML(i) {
   const j = x => `<span lang="ja">${esc(x)}</span>`;
   if (i.kind === 'particle') return `<b>Частка:</b> потрібна «${j(i.exp)}», а не «${j(i.got)}». ${PART_GEN[i.exp] ? `${j(i.exp)} — ${esc(PART_GEN[i.exp])}` : ''}${PART_GEN[i.got] ? `; ${j(i.got)} — ${esc(PART_GEN[i.got])}` : ''}.`;
   if (i.kind === 'form') return `<b>Форма:</b> потрібно «${j(i.exp)}» (${j(i.expK)}), а у вас «${j(i.got)}». Перевірте час, ввічливість і заперечення.`;
@@ -343,7 +344,7 @@ function issueHTML(i) {
   return 'Відповіді немає.';
 }
 /** Verb/adjective + auxiliaries (し+まし+た) → one chip for display; status = mixed → «інша форма». */
-function groupToks(toks) {
+export function groupToks(toks) {
   const out = [];
   for (const t of toks) {
     const last = out[out.length - 1];
@@ -597,6 +598,11 @@ export function startMistakesExam(qs, name = 'Сьогодні: мої поми�
   persist();
   location.hash = '#/exam/run';
 }
+/** «План до екзамену»: the setup opens with this lesson range (and the full mock exam or 20 questions). */
+export function presetRange(from, to, mock = false) {
+  const c = { ...DEFAULT, ...(load(K.presets + '.last', null) || {}) };
+  save(K.presets + '.last', { ...c, from, to, part: 'all', mock, count: mock ? c.count : 20 });
+}
 export const savedMistakeList = () => load(K.mistakes, []);
 
 export async function examView(root, sub) {
@@ -645,6 +651,7 @@ function setupView(root) {
       ${S?.univ && !S.done ? `<div class="sync-box"><div><b>Є незавершена університетська версія</b> — уроки ${S.conf.from}–${S.conf.to}.</div><div class="sync-btns"><a class="btn sm primary" href="#/exam/run">Продовжити</a><button class="btn sm ghost" data-drop>Скасувати</button></div></div>` : ''}
       ${S && !S.univ && S.i < S.qs.length ? `<div class="sync-box"><div><b>Є незавершений екзамен</b> — питання ${S.i + 1} з ${S.qs.length}.</div><div class="sync-btns"><a class="btn sm primary" href="#/exam/run">Продовжити</a><button class="btn sm ghost" data-drop>Скасувати</button></div></div>` : ''}
       ${presets().length ? `<section class="panel"><h2 class="sec-title">Мої екзамени</h2><div class="ex-presets">${presets().map(p => `<div class="ex-preset"><button class="btn ghost sm" data-load="${esc(p.name)}">${esc(p.name)}</button><button class="icon-btn sm" data-del="${esc(p.name)}" aria-label="Видалити">${I.trash}</button></div>`).join('')}</div></section>` : ''}
+      <div class="plan-slot"></div>
       <form class="panel ex-setup">
         <h2 class="sec-title">Слова і граматика</h2>
         <div class="ex-row">
@@ -683,6 +690,7 @@ function setupView(root) {
       ${savedMistakes().length ? `<section class="panel"><h2 class="sec-title">Збережені помилки</h2><p class="muted small">Питання, які ви позначили кнопкою «Додати до помилок» (на цьому пристрої).</p><div class="btn-row"><button type="button" class="btn primary sm" data-saved>Повторити мої помилки (${savedMistakes().length})</button><button type="button" class="btn ghost sm" data-saved-clear>Очистити</button></div></section>` : ''}
       ${historyHTML(hist)}
     </div>`;
+    import('./plan.js').then(m => m.mountPlanCard($('.plan-slot', root), true)).catch(() => {});
     wire();
   };
   const read = () => {
@@ -816,20 +824,9 @@ function runView(root, api) {
   async function checkSent(q, given) {
     if (S.answered) return;
     const models = [q.it.k, ...(q.it.alt || [])];
-    const pre = preKana(given, models);
-    let kana = pre.text;
     const fb = $('.ex-feedback', root);
     $$('.ex-answer button, .ex-answer textarea', root).forEach(b => (b.disabled = true));
-    if (pre.kanjiLeft) {
-      // kanji that are not in the model answer → readings from Kuromoji (Web Worker, dictionary cached)
-      fb.innerHTML = '<p class="muted small"><span class="spinner"></span> Перевіряю…</p>';
-      const off = onTokProgress(st => { if (st.phase === 'download' || st.phase === 'build') fb.innerHTML = `<p class="muted small"><span class="spinner"></span> ${esc(tokProgressText(st).text)}</p>`; });
-      try {
-        const toks = await Promise.race([tokenize(kana), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 60000))]);
-        kana = normJa(toks.map(t => (KANJI_RE.test(t.surface_form) ? t.reading || t.surface_form : t.surface_form)).join(''));
-      } catch { /* compare without readings of unknown kanji */ }
-      off();
-    }
+    const kana = await typedKana(given, models, t => (fb.innerHTML = `<p class="muted small"><span class="spinner"></span> ${esc(t)}</p>`));
     if (S.answered || q !== S.qs[S.i]) return;
     const r = checkSentence(kana, models);
     const hints = hintsOf();

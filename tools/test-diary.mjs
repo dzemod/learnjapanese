@@ -1,0 +1,27 @@
+// «Щоденник» + search across the site: parsing of the AI answer, cards, sync, ranking.   node tools/test-diary.mjs
+import assert from 'assert';
+import fs from 'fs';
+import { parseDiary, cardFrom, mergeDiary, visible, topicOf, TOPICS, diaryMessages } from '../site/js/diary-core.js';
+import { buildSearch, search, normQ } from '../site/js/search-core.js';
+let n = 0; const ok = (c, m) => { assert(c, m); n++; };
+const good = 'S ||| きのう 学校に いきます。 ||| きのう学校に行きました。 ||| きのうがっこうにいきました。 ||| Учора я ходив до школи. ||| Минулий час: ました.\n**S** ||| たのしかったです ||| たのしかったです。 ||| たのしかったです。 ||| Було весело. ||| OK\nN ||| Гарний запис! ||| Порада: пишіть щодня.';
+let r = parseDiary(good);
+ok(r.s.length === 2 && !r.s[0].ok && r.s[1].ok && r.s[1].x === '' && /Порада/.test(r.note), 'format');
+ok(parseDiary('1. S ||| a ||| 犬です。 ||| inu desu ||| Собака. ||| OK').s[0].k === '', 'a romaji reading is dropped');
+ok(parseDiary('Вибачте, не можу.') === null && parseDiary('') === null, 'other text → raw');
+ok(cardFrom(r.s[0]).reading === 'きのうがっこうにいきました。' && cardFrom(r.s[1]).reading === '' && cardFrom({ c: '犬です', k: '', uk: 'x' }) === null, 'cards');
+ok(topicOf('2026-12-24') !== topicOf('2026-12-25') && new Set(TOPICS).size === TOPICS.length && diaryMessages('x')[1].content.includes('ENTRY\nx\nEND'), 'topics');
+const a = [{ id: 'a', at: 1, day: '2026-01-01', text: 'x' }, { id: 'b', at: 5, day: '2026-01-02', text: 'y' }], b = [{ id: 'a', at: 9, day: '2026-01-01', off: true }, null];
+ok(JSON.stringify(mergeDiary(a, b)) === JSON.stringify(mergeDiary(b, a)) && visible(mergeDiary(a, b)).length === 1, 'sync: symmetric, deletion wins when newer');
+const J = f => JSON.parse(fs.readFileSync(new URL('../site/data/' + f, import.meta.url), 'utf8'));
+const sets = J('sets.json').sets.map(s => ({ id: s.id, title: s.title, cards: s.cards.map(c => ({ id: c.id, japanese: c.kanji || c.kana, reading: c.kanji ? c.kana : '', ukrainian: c.ukrainian })) }));
+const ix = buildSearch({ sets, books: J('kanji.json').books, grammar: J('grammar.json').lessons });
+const top = (q, g) => search(ix, q)[g][0];
+ok(top('天気', 'word').c.japanese === '天気' && top('てんき', 'word').c.japanese === '天気' && top('テンキ', 'word').c.japanese === '天気', 'kanji, kana, katakana');
+ok(/погода/i.test(top('погода', 'word').c.ukrainian) && /погода/i.test(top('ПОГОДА!', 'word').c.ukrainian), 'Ukrainian');
+ok(top('妻', 'kanji').k.kanji === '妻' && search(ix, '妻').kanji.length === 1, 'kanji');
+ok(top('てあります', 'grammar').p.id === '30-1' && top('て あります', 'grammar').p.id === '30-1' && search(ix, 'ています').grammar.some(e => e.p.id === '29-1'), 'grammar by form');
+ok(search(ix, "п’ять").word.length === search(ix, "п'ять").word.length && search(ix, "п'ять").word.length > 0, 'apostrophes');
+ok(Object.values(search(ix, 'zzzz')).flat().length === 0 && Object.values(search(ix, '')).flat().length === 0 && Object.values(search(ix, 'а')).flat().length === 0, 'nothing');
+const t = Date.now(); for (const q of ['слово', 'は', 'の', 'робити', 'きます']) search(ix, q); ok((Date.now() - t) / 5 < 150, `fast: ${(Date.now() - t) / 5} ms`);
+console.log(`${n} checks passed, ${ix.length} entries, ${(Date.now() - t) / 5} ms per search`);

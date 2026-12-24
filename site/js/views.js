@@ -8,6 +8,7 @@ import {
 import { MODES, faceHTML, metaHTML } from './modes.js';
 import { cardLabel, LABEL_NOTE } from './jlpt.js';
 import { todayPanel } from './today.js';
+import { mountPlanCard } from './plan.js';
 import { mountWeekCard } from './week-view.js';
 import { openAnkiDialog } from './anki.js';
 import { mountInstall } from './pwa.js';
@@ -58,8 +59,10 @@ export function homeView(root) {
     root.innerHTML = `<div class="home fade-in">
       ${state.loadError ? `<div class="alert">Не вдалося завантажити <code>data/sets.json</code>. Якщо ви відкрили файл напряму, запустіть локальний сервер: <code>npx serve site</code>.</div>` : ''}
       <div class="today-slot"></div>
+      <div class="plan-slot"></div>
       <div class="week-slot"></div>
       <nav class="drill-list" aria-label="Тренажери">
+      <a class="drill-entry" href="#/weak"><span class="mode-ic" lang="ja">弱</span><span><b>Мої слабкі місця</b><small>п’ять речей, у яких ви помиляєтеся найчастіше, і вправи до них</small></span><span class="today-ach-go" aria-hidden="true">›</span></a>
       <a class="drill-entry" href="#/drill"><span class="mode-ic" lang="ja">活</span><span><b>Тренажер дієслів</b><small>て-, ない-, た-форма та інші — лише ті, що ви вже пройшли</small></span><span class="today-ach-go" aria-hidden="true">›</span></a>
       <a class="drill-entry" href="#/pairs"><span class="mode-ic" lang="ja">対</span><span><b>Пари дієслів</b><small>двері відчинилися чи їх відчинили: 開く і 開ける, ～ています і ～てあります</small></span><span class="today-ach-go" aria-hidden="true">›</span></a>
       <a class="drill-entry" href="#/counters"><span class="mode-ic" lang="ja">数</span><span><b>Числа й лічильники</b><small>三本, 八日, 7時40分, 3800円 — читання й на слух</small></span><span class="today-ach-go" aria-hidden="true">›</span></a>
@@ -68,6 +71,8 @@ export function homeView(root) {
       <a class="drill-entry" href="#/jlpt"><span class="mode-ic" lang="ja">能</span><span><b>Шлях до JLPT</b><small>ваш прогрес за рівнями N5–N1 і пробні тести N5, N4</small></span><span class="today-ach-go" aria-hidden="true">›</span></a>
       <a class="drill-entry" href="#/play"><span class="mode-ic" lang="ja">遊</span><span><b>Міні-ігри</b><small>Дощ слів, Пам’ять, Частки-блискавка, Кроти — зі слів ваших уроків</small></span><span class="today-ach-go" aria-hidden="true">›</span></a>
       <a class="drill-entry" href="#/speak"><span class="mode-ic" lang="ja">話</span><span><b>Говоріння</b><small>послухайте речення, скажіть уголос — сайт покаже, що вийшло</small></span><span class="today-ach-go" aria-hidden="true">›</span></a>
+      <a class="drill-entry" href="#/dictation"><span class="mode-ic" lang="ja">聴</span><span><b>Диктант</b><small>послухайте речення й запишіть, що почули</small></span><span class="today-ach-go" aria-hidden="true">›</span></a>
+      <a class="drill-entry" href="#/diary"><span class="mode-ic" lang="ja">日</span><span><b>Щоденник</b><small>кілька речень на день; Сенсей виправить, а ви додасте їх до карток</small></span><span class="today-ach-go" aria-hidden="true">›</span></a>
       </nav>
       <section class="hero">
         <div>
@@ -106,6 +111,7 @@ export function homeView(root) {
 
     const groups = $('.groups', root);
     todayPanel($('.today-slot', root));
+    mountPlanCard($('.plan-slot', root));
     mountWeekCard($('.week-slot', root));
     mountSyncBlock(root);
     mountInstall($('.install-slot', root));

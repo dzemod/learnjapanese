@@ -5,6 +5,7 @@
 //   prompt(q) HTML of the task;  label(q) small heading
 //   options(q) → [{ v, h, ja }] or null = typing (placeholder(q));  right(q, given) → boolean
 //   explain(q, r) HTML under the answer;  missLine(q, r) HTML in the results;  onAnswer(q, ok)
+//   marks     true = onAnswer itself reports the study action (store.js record)
 //   refuse(q, given) → message = not accepted yet (e.g. kanji where kana is asked);  latin(q) → true: Latin letters are
 //             turned into kana (default: typed questions; wanakana is loaded only when they are used)
 import { $, $$, esc, I, speak, toast } from './util.js';
@@ -55,7 +56,7 @@ export function quizRun(root, spec) {
       const ok = !!given && spec.right(q, given);
       const r = (S.res[S.i] = { ok, given });
       save();
-      markStudied(`${spec.key}:${S.start}:${S.i}`);
+      if (!spec.marks) markStudied(`${spec.key}:${S.start}:${S.i}`);
       spec.onAnswer?.(q, ok);
       feedback(r);
     };

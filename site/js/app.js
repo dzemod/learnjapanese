@@ -23,6 +23,11 @@ import { similarView } from './similar.js';
 import { keigoView } from './keigo.js';
 import { pairsView } from './pairs.js';
 import { countersView } from './counters.js';
+import { weakView } from './weak.js';
+import { planView } from './plan.js';
+import { dictationView } from './dictation.js';
+import { diaryView } from './diary.js';
+import { searchView, initSearch } from './search.js';
 import { playView } from './games.js';
 import { jlptView } from './jlpt-view.js';
 import { jlptMockView } from './jlpt-mock.js';
@@ -70,7 +75,7 @@ async function route() {
   window.scrollTo(0, 0);
   const kanjiRoute = parts[0] === 'kanji' || (parts[0] === 'set' && isKanjiSet(parts[1] || ''));
   document.body.dataset.view = parts[0] === 'kanji' && parts[1] === 'write' ? 'mode' : parts[0] === 'set' && parts[2] && !['add', 'edit'].includes(parts[2]) ? 'mode' : parts[0] || 'home';
-  document.body.dataset.tab = kanjiRoute ? 'kanji' : parts[0] === 'grammar' ? 'grammar' : parts[0] === 'exam' ? 'exam' : parts[0] === 'translate' ? 'translate' : parts[0] === 'sensei' ? 'sensei' : parts[0] === 'dict' ? 'dict' : 'words';
+  document.body.dataset.tab = kanjiRoute ? 'kanji' : parts[0] === 'grammar' ? 'grammar' : ['exam', 'plan'].includes(parts[0]) ? 'exam' : parts[0] === 'translate' ? 'translate' : parts[0] === 'sensei' ? 'sensei' : parts[0] === 'dict' ? 'dict' : 'words';
   returnButton(parts[0]);
   if (kanjiRoute || parts[0] === 'grammar') {
     app.innerHTML = '<div class="loading"><span class="sun pulse"></span></div>';
@@ -94,6 +99,11 @@ async function route() {
   else if (parts[0] === 'jlpt' && parts[1] === 'test') { const v = await jlptMockView(app, parts[2] || ''); if (my === routeNo) out(v); }
   else if (parts[0] === 'jlpt') { await jlptView(app); if (my !== routeNo) return; }
   else if (parts[0] === 'keigo') { const v = await keigoView(app, parts[1] || ''); if (my === routeNo) out(v); }
+  else if (parts[0] === 'weak') { const v = await weakView(app, parts[1] || ''); if (my === routeNo) out(v); }
+  else if (parts[0] === 'plan') planView(app);
+  else if (parts[0] === 'dictation') dictationView(app);
+  else if (parts[0] === 'diary') diaryView(app);
+  else if (parts[0] === 'search') { const v = await searchView(app, parts.slice(1).join('/')); if (my === routeNo) out(v); }
   else if (parts[0] === 'pairs') { const v = await pairsView(app, parts[1] || ''); if (my === routeNo) out(v); }
   else if (parts[0] === 'counters') out(countersView(app, parts[1] || ''));
   else if (parts[0] === 'read') readView(app);
@@ -162,6 +172,7 @@ onSync(drawSyncBar);
 
 // Offline use + install: sw.js (site files network-first, CDN files cache-first) — pwa.js.
 initPWA();
+initSearch();
 
 (async function init() {
   await Promise.all([loadBase(), loadJlpt(), loadJlptLabels(), loadPitch()]); // JLPT labels (data/jlpt-labels.json) are shown on word rows, so they load with the lessons
