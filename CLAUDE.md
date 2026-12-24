@@ -185,6 +185,17 @@
    - Logic `site/js/match-core.js` (`matchOptions`, shuffled every time); exam.js `qTransJ` (type tj) and `qTransU` (type `um` «українська → японська (вибери речення)», old settings get it once via `umAdded` when tj/tu was chosen); a wrong choice explains what the chosen sentence means (`whyWrong`). Grammar review type `uj` = um, sometimes tiles.
    - Tests: `node tools/test-match.mjs`, `node tools/qa-match.mjs` (320/375/1280, ≈ 30 s). Audit of the old state: `node tools/audit-match.mjs`.
 
+## ROADMAP 4 (user request 2026-12-24: «all of these do») — DONE
+- Home page: training links are a grid (`.drill-list`; phones: two columns without descriptions). quiz.js: typed answers may be in Latin letters (wanakana, loaded on use), `refuse`, `latin`, `marks`.
+1. «Пари дієслів» #/pairs — `site/js/pairs.js` + `pairs-core.js` (pure), `site/data/pairs.json` (35 pairs, edited directly, written by Claude → «перевірити»; `l` = lesson by which both verbs are known, 0 = one is not in the textbook; the test checks it against sets.json). Tasks: が/を, which sentence, ～ています/～てあります, typed partner.
+2. «Числа й лічильники» #/counters — `counters.js` + `counters-core.js` (pure: 14 counters, days, times, prices; first reading = usual, others accepted). Tests of 1–2: `node tools/test-pairs.mjs`, `node tools/qa-pairs.mjs`.
+3. «Мої слабкі місця» #/weak — `weak.js` + `weak-core.js` (pure `weakSpots`: exam mistakes fade by half in 14 days, learned points/words/kanji disappear, trainers by share of wrong answers). #/weak/words = typed quiz, recorded in the word schedule.
+4. «План до екзамену» #/plan — `plan.js` + `plan-core.js` (pure). `jp.plan` (synced, later change wins; deleted = `{ off: true, at }`). `roll()` spreads the open tasks over the days left on every new day. Cards on the home page and in the Exam tab (`mountPlanCard`); exam tasks preset the range via exam.js `presetRange`.
+5. «Диктант» #/dictation — `dictation.js`; sentences of the exam bank, checked by sentcheck.js via `sent-kana.js` `typedKana` (shared with the exam «Переклад речень»). Speech only on click.
+6. «Щоденник» #/diary — `diary.js` + `diary-core.js` (prompt `DIARY_SYSTEM`, answer format «S ||| … », other answers are shown as text). Entries `jp.diary` (synced per entry), draft `jp.diary.draft`; the entry is saved before the AI is asked. Cards go to my lesson «Щоденник» (saved to GitHub like every lesson). Uses only the shared `chat()`.
+7. «Пошук» #/search[/<text>] — `search.js` + `search-core.js` (pure); magnifier in the header, Ctrl+K. Lessons, kanji, grammar, textbook examples; link to the dictionary.
+- Tests of 3–7: `node tools/test-weak.mjs`, `node tools/test-diary.mjs`, `node tools/qa-plus.mjs`. Achievements pairs-50, counters-100, dictation-25, diary-1/30.
+
 ## CURRENT TASKS (handoff, 2026-11-03) — order set by the user, commit + push after each step
 1. **Перекладач freezing** — DONE: Kuromoji runs in a Web Worker (`site/js/kuromoji-worker.js`, API `site/js/tokenizer.js`: `ensureTokenizer`, `tokenize`, `onTokProgress`, `kuroshiroAnalyzer` for importer readings). The worker downloads the 12 dict files (≈ 18 MB) with byte progress into Cache API `kotoba-cdn-v1` (shared with sw.js) and answers Kuromoji’s XHR from memory; progress bar `.tr-load` in the tab; loading starts when the tab opens. Never call Kuromoji on the main thread.
 2. **Finish the site QA** (user request: whole site, 1920 + 375 px, fix everything, re-run until clean, batches committed as "QA: …").
