@@ -21,6 +21,8 @@ import { dictView } from './dict.js';
 import { weekView } from './week-view.js';
 import { similarView } from './similar.js';
 import { keigoView } from './keigo.js';
+import { pairsView } from './pairs.js';
+import { countersView } from './counters.js';
 import { playView } from './games.js';
 import { jlptView } from './jlpt-view.js';
 import { jlptMockView } from './jlpt-mock.js';
@@ -92,6 +94,8 @@ async function route() {
   else if (parts[0] === 'jlpt' && parts[1] === 'test') { const v = await jlptMockView(app, parts[2] || ''); if (my === routeNo) out(v); }
   else if (parts[0] === 'jlpt') { await jlptView(app); if (my !== routeNo) return; }
   else if (parts[0] === 'keigo') { const v = await keigoView(app, parts[1] || ''); if (my === routeNo) out(v); }
+  else if (parts[0] === 'pairs') { const v = await pairsView(app, parts[1] || ''); if (my === routeNo) out(v); }
+  else if (parts[0] === 'counters') out(countersView(app, parts[1] || ''));
   else if (parts[0] === 'read') readView(app);
   else if (parts[0] === 'speak') out(speakView(app));
   else if (parts[0] === 'drill') out(drillView(app, parts[1] || ''));

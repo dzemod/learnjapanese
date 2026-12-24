@@ -5,10 +5,14 @@
 //   prompt(q) HTML of the task;  label(q) small heading
 //   options(q) → [{ v, h, ja }] or null = typing (placeholder(q));  right(q, given) → boolean
 //   explain(q, r) HTML under the answer;  missLine(q, r) HTML in the results;  onAnswer(q, ok)
-import { $, $$, esc, I } from './util.js';
+//   refuse(q, given) → message = not accepted yet (e.g. kanji where kana is asked);  latin(q) → true: Latin letters are
+//             turned into kana (default: typed questions; wanakana is loaded only when they are used)
+import { $, $$, esc, I, speak, toast } from './util.js';
+import { loadScript } from './importer.js';
 import { markStudied } from './store.js';
 
 const mem = {};
+const WK = 'https://cdn.jsdelivr.net/npm/wanakana@5.3.1/wanakana.min.js';
 export const quizGet = key => { try { return JSON.parse(sessionStorage.getItem(key) || 'null'); } catch { return mem[key] || null; } };
 export const quizSet = (key, v) => { mem[key] = v; try { v ? sessionStorage.setItem(key, JSON.stringify(v)) : sessionStorage.removeItem(key); } catch { /* memory only */ } };
 export const quizStart = (key, qs, hash) => { quizSet(key, { qs, i: 0, res: [], start: Date.now() }); if (location.hash === hash) dispatchEvent(new HashChangeEvent('hashchange')); else location.hash = hash; };
@@ -44,6 +48,7 @@ export function quizRun(root, spec) {
             <div class="write-btns"><button type="button" class="btn ghost" data-dk>Не знаю</button><button class="btn primary" type="submit">Перевірити</button></div></form>`}
         <div class="q-foot" aria-live="polite"></div>
       </section></div>`;
+    $$('.qz-prompt [data-say]', root).forEach(b => (b.onclick = () => speak(b.dataset.say)));
     if (prev) return feedback(prev);
     const answer = given => {
       if (S.res[S.i]) return;
@@ -60,10 +65,16 @@ export function quizRun(root, spec) {
     } else {
       const inp = $('.answer-input', root);
       setTimeout(() => inp.focus({ preventScroll: true }), 60);
-      $('form', root).onsubmit = e => {
+      $('form', root).onsubmit = async e => {
         e.preventDefault();
         if (!inp.value.trim()) { inp.classList.remove('shake'); void inp.offsetWidth; inp.classList.add('shake'); return; }
-        answer(inp.value.trim());
+        let v = inp.value.trim();
+        if (/[a-z]/i.test(v) && (spec.latin ? spec.latin(q) : true)) {
+          try { await loadScript(WK); v = window.wanakana.toKana(v.toLowerCase()); } catch { return toast('Не вдалося завантажити перетворювач ромаджі'); }
+        }
+        const no = spec.refuse?.(q, v);
+        if (no) return toast(no);
+        if (inp.isConnected) answer(v);
       };
       $('[data-dk]', root).onclick = () => answer('');
     }

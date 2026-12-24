@@ -59,12 +59,16 @@ export function homeView(root) {
       ${state.loadError ? `<div class="alert">Не вдалося завантажити <code>data/sets.json</code>. Якщо ви відкрили файл напряму, запустіть локальний сервер: <code>npx serve site</code>.</div>` : ''}
       <div class="today-slot"></div>
       <div class="week-slot"></div>
+      <nav class="drill-list" aria-label="Тренажери">
       <a class="drill-entry" href="#/drill"><span class="mode-ic" lang="ja">活</span><span><b>Тренажер дієслів</b><small>て-, ない-, た-форма та інші — лише ті, що ви вже пройшли</small></span><span class="today-ach-go" aria-hidden="true">›</span></a>
+      <a class="drill-entry" href="#/pairs"><span class="mode-ic" lang="ja">対</span><span><b>Пари дієслів</b><small>двері відчинилися чи їх відчинили: 開く і 開ける, ～ています і ～てあります</small></span><span class="today-ach-go" aria-hidden="true">›</span></a>
+      <a class="drill-entry" href="#/counters"><span class="mode-ic" lang="ja">数</span><span><b>Числа й лічильники</b><small>三本, 八日, 7時40分, 3800円 — читання й на слух</small></span><span class="today-ach-go" aria-hidden="true">›</span></a>
       <a class="drill-entry" href="#/keigo"><span class="mode-ic" lang="ja">敬</span><span><b>Ввічливість</b><small>що сказати другові, а що — професорові чи клієнтові</small></span><span class="today-ach-go" aria-hidden="true">›</span></a>
       <a class="drill-entry" href="#/read"><span class="mode-ic" lang="ja">読</span><span><b>Читання</b><small>короткі тексти зі слів, які ви вже вивчили; торкніться слова — значення</small></span><span class="today-ach-go" aria-hidden="true">›</span></a>
       <a class="drill-entry" href="#/jlpt"><span class="mode-ic" lang="ja">能</span><span><b>Шлях до JLPT</b><small>ваш прогрес за рівнями N5–N1 і пробні тести N5, N4</small></span><span class="today-ach-go" aria-hidden="true">›</span></a>
       <a class="drill-entry" href="#/play"><span class="mode-ic" lang="ja">遊</span><span><b>Міні-ігри</b><small>Дощ слів, Пам’ять, Частки-блискавка, Кроти — зі слів ваших уроків</small></span><span class="today-ach-go" aria-hidden="true">›</span></a>
       <a class="drill-entry" href="#/speak"><span class="mode-ic" lang="ja">話</span><span><b>Говоріння</b><small>послухайте речення, скажіть уголос — сайт покаже, що вийшло</small></span><span class="today-ach-go" aria-hidden="true">›</span></a>
+      </nav>
       <section class="hero">
         <div>
           <p class="eyebrow" lang="ja">日本語の単語</p>

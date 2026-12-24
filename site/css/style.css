@@ -1717,7 +1717,15 @@ button.kb-c:hover { outline: 2px solid var(--text); outline-offset: 1px; }
 .install-slot .btn { margin-right: 8px; }
 
 /* reading practice (read.js) */
-.drill-entry + .drill-entry { margin-top: -10px; }
+.drill-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 8px; margin: -6px 0 18px; }
+.drill-list .drill-entry { margin: 0; }
+.drill-list .drill-entry > span:nth-child(2) { flex: 1; min-width: 0; }
+@media (max-width: 599px) {
+  .drill-list { grid-template-columns: 1fr 1fr; }
+  .drill-list .drill-entry { padding: 9px 10px; gap: 8px; }
+  .drill-list .drill-entry small, .drill-list .today-ach-go { display: none; }
+  .drill-list .drill-entry b { font-size: .88rem; line-height: 1.25; overflow-wrap: anywhere; }
+}
 .rd-setup .ex-range { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
 .rd-setup .ex-range .input { width: 80px; }
 .rd-wait { display: flex; align-items: center; gap: 10px; }
@@ -2099,3 +2107,16 @@ label.jm-opt:hover { border-color: var(--muted); }
 .jm-two > .ok { border-color: var(--green); }
 .jm-two b { font-size: 1.2rem; }
 .jm-two small { color: var(--muted); }
+
+/* Verb pairs + counters (pairs.js, counters.js) */
+.pr-rules { margin: 0 0 10px; padding-left: 18px; display: grid; gap: 6px; }
+.ct-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 14px; }
+.ct-chips .chip { background: var(--panel-2); color: var(--muted); border: 1px solid var(--border-2); font: inherit; font-size: .84rem; cursor: pointer; min-height: 36px; }
+.ct-chips .chip.on { color: var(--text, #f3efe9); border-color: var(--red); background: var(--red-bg); }
+.ct-big { font-size: 2.4rem; }
+.ct-row { border-top: 1px solid var(--border); }
+.ct-row summary { padding: 10px 0; cursor: pointer; }
+.ct-row summary b { display: inline-block; min-width: 2em; font-size: 1.15rem; }
+.ct-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 6px 12px; padding: 0 0 12px; }
+.ct-grid div { display: flex; gap: 8px; align-items: baseline; }
+.ct-grid small { min-width: 1.4em; text-align: right; }
