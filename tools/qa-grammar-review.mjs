@@ -139,7 +139,7 @@ for (const [kind, width, height] of [['phone', 320, 640], ['phone', 390, 844], [
   ok(await noScroll(page), T('review run: no horizontal scroll'));
 
   // other single types map to their generators
-  for (const [t, kinds, lesson] of [['tj', ['tj'], 5], ['uj', ['tu'], 5], ['choose', ['g'], 17], ['fill', ['p', 'v'], 17], ['build', ['ts'], 5]]) {
+  for (const [t, kinds, lesson] of [['tj', ['tj'], 5], ['uj', ['um', 'tu'], 5], ['choose', ['g'], 17], ['fill', ['p', 'v'], 17], ['build', ['ts'], 5]]) {
     await go(page, `#/grammar/${lesson}`);
     await setConf(page, { types: [t], count: 5 }, '.g-review-l');
     S = await startNow(page, '.g-review-l');

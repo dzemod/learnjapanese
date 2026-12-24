@@ -57,7 +57,7 @@ const sets = JSON.parse(fs.readFileSync(path.join(SITE, 'data/sets.json'), 'utf8
 const grammar = JSON.parse(fs.readFileSync(path.join(SITE, 'data/grammar.json'), 'utf8')).lessons;
 const kanji = JSON.parse(fs.readFileSync(path.join(SITE, 'data/kanji.json'), 'utf8')).books;
 const MODES = ['flashcards', 'learn', 'write', 'test', 'match', 'listen'];
-const EXAM_TYPES = ['p', 'v', 'c', 'tj', 'tu', 'w', 'k', 'g', 'l', 'e', 'wt'];
+const EXAM_TYPES = ['p', 'v', 'c', 'tj', 'um', 'tu', 'w', 'k', 'g', 'l', 'e', 'wt'];
 
 // A step = { name, hash, act?: [actions] }. Actions run after navigation, each followed by a check.
 const plan = { words: [], grammar: [], kanji: [], exam: [], ts: [], translate: [], other: [] };

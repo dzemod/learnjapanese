@@ -270,11 +270,9 @@ function masuOf(dict, g) {
         break;
       }
     }
-    // distractors for translations: other sentences of the same lesson (deterministic)
-    items.filter(it => it.t === 'tr').forEach((it, i, arr) => {
-      const others = arr.filter(o => o.uk !== it.uk).map(o => o.uk);
-      it.d = [1, 3, 5].map(s => others[(i * 7 + s) % Math.max(1, others.length)]).filter((v, j, a) => v && a.indexOf(v) === j).slice(0, 3);
-    });
+    // wrong options of translations (m) come from tools/match/*.txt: keep those of unchanged sentences, then run tools/build-match.mjs --write
+    const oldM = new Map((bank.lessons.find(x => x.lesson === L.lesson)?.items || []).filter(i => i.m).map(i => [i.ja + i.uk, i.m]));
+    items.filter(it => it.t === 'tr').forEach(it => { const m = oldM.get(it.ja + it.uk); if (m) it.m = m; else console.warn(`${it.id}: no wrong options — add a line to tools/match/ and run node tools/build-match.mjs --write`); });
     // «Переклад речень» (t: ts) is built by tools/build-exam-ts.mjs — keep it
     const keepTs = (bank.lessons.find(x => x.lesson === L.lesson)?.items || []).filter(i => i.t === 'ts');
     bank.lessons = bank.lessons.filter(x => x.lesson !== L.lesson).concat({ lesson: L.lesson, items: items.concat(keepTs) }).sort((a, b) => a.lesson - b.lesson);

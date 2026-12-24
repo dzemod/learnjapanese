@@ -1,7 +1,7 @@
 // Settings of the grammar review panel («Повторення граматики», gear icon) — localStorage jp.grammarReview.conf.
 //   { v: 1, types: [RTYPES ids], count: 5|10|15|20, sched: 'auto'|'daily'|'alt'|'weekly'|'custom', days: 1–365, lessons: [1–50] }
 // Exercise types reuse the Exam generators (exam.js grammarReviewQuestions):
-//   tj → qTransJ (bank t:"tr"), uj → qTiles (t:"tr"), fill → qParticle (t:"p") + qVerb (t:"v"),
+//   tj → qTransJ (bank t:"tr"), uj → qTransU (choose the sentence) or qTiles (t:"tr"), fill → qParticle (t:"p") + qVerb (t:"v"),
 //   choose → qGrammar (t:"v", 3 options), build → qSent (t:"ts", sentcheck.js), game → games.js offer (#/play).
 // sched 'auto' = the spaced schedule of grammar-srs.js (word-srs.js rules); the others override it with a fixed interval.
 // Loading never throws: a broken or partly broken value is repaired field by field (unparseable → defaults).
@@ -15,7 +15,7 @@ export const RTYPES = [
   ['game', 'Міні-гра на закріплення'],
 ];
 export const RTYPE_HINT = {
-  tj: 'вибір перекладу', uj: 'зібрати речення з плиток', fill: 'частка або форма дієслова', choose: 'з 3 варіантів',
+  tj: 'вибір перекладу', uj: 'вибрати речення або зібрати з плиток', fill: 'частка або форма дієслова', choose: 'з 3 варіантів',
   build: 'напишіть речення, перевірка як в екзамені', game: 'після сесії, за бажанням',
 };
 export const COUNTS = [5, 10, 15, 20];

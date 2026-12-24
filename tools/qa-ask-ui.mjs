@@ -269,7 +269,7 @@ for (const [kind, width, height] of [['desktop', 1920, 1080], ['mobile', 375, 78
     await page.goto(URL_ + `#/grammar/${n}`, { waitUntil: 'networkidle' });
     await page.waitForSelector('.grammar-lesson .ask-block');
     ok(await page.locator('.g-card').count() === L.points.length, T(`grammar ${n}: all points shown`));
-    ok(await page.locator('.ask-block').count() === 1 && await page.evaluate(() => { const b = document.querySelector('.grammar-lesson .ask-block'); return b.nextElementSibling?.classList.contains('g-pager') && b.previousElementSibling?.classList.contains('g-cards'); }), T(`grammar ${n}: block between the lesson content and the pager`));
+    ok(await page.locator('.ask-block').count() === 1 && await page.evaluate(() => { const b = document.querySelector('.grammar-lesson .ask-block'); return !!(document.querySelector('.grammar-lesson .g-pager').compareDocumentPosition(b) & 2) && !!(document.querySelector('.grammar-lesson .g-cards').compareDocumentPosition(b) & 4); }), T(`grammar ${n}: block between the lesson content and the pager`));
     ok(await page.locator('script[src="https://js.puter.com/v2/"][defer]').count() === 1, T(`grammar ${n}: Puter.js loaded once, with defer`));
     ok(await page.locator('.ask-block [aria-live="polite"]').count() === 1, T(`grammar ${n}: aria-live`));
     ok(await page.locator('.ask-block .ask-select option').count() === L.points.length + 1, T(`grammar ${n}: «Увесь урок» + every point in the select`));

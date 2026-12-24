@@ -22,7 +22,7 @@ const meaning = ja => { const a = plain(ja), b = kana(ja), out = new Set(); for 
 
 const rows = [], byLesson = {}, reviewPts = new Set();
 for (const L of bank) for (const it of L.items.filter(i => i.t === 'tr')) {
-  const ds = (it.d || []).slice(0, 3), n = it.uk.length, own = stems(it.uk), m = meaning(it.ja), k = kind(it.uk);
+  const ds = (it.m ? it.m.map(x => x[1]) : it.d || []).slice(0, 3), n = it.uk.length, own = stems(it.uk), m = meaning(it.ja), k = kind(it.uk);
   const f = ds.map(d => ({ d, len: Math.abs(d.length - n) / n, longer: Math.abs(d.length - n) / n > 0.3, type: kind(d) !== k, topic: !share(stems(d), own), broken: !d.trim() || /неправильно|[×→]|[぀-ヿ㐀-鿿]/.test(d) || (d.match(/\(/g) || []).length !== (d.match(/\)/g) || []).length }));
   const bad = f.map(x => x.longer || x.type || x.topic || x.broken);
   const hit = o => share(stems(o), m);

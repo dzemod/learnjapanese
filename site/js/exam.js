@@ -14,6 +14,7 @@ import { loadScript } from './importer.js';
 import { addAskButton, mountAskBlock, contextText, htmlText } from './ai-helper.js';
 import { playOfferHTML } from './games.js';
 import { noteAnswer } from './grammar-srs.js';
+import { matchOptions } from './match-core.js';
 import { paperView, paperResult, newPaper, availability as univAvail, SECTIONS as UNIV_SECTIONS, univGroups } from './exam-univ.js';
 
 const K = { presets: 'jp.examPresets', history: 'jp.examHistory', session: 'jp.examSession', ret: 'jp.examReturn', mistakes: 'jp.examMistakes', romaji: 'jp.exam.romaji' };
@@ -23,14 +24,14 @@ const sload = k => { try { return JSON.parse(sessionStorage.getItem(k) || 'null'
 const ssave = (k, v) => { try { v == null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, JSON.stringify(v)); } catch { /* ignore */ } };
 
 export const TYPES = {
-  p: 'Частки', v: 'Форми дієслів', c: 'Відмінювання (дріл)', tj: 'Переклад: японська → українська', tu: 'Переклад: українська → японська (збери речення)',
+  p: 'Частки', v: 'Форми дієслів', c: 'Відмінювання (дріл)', tj: 'Переклад: японська → українська', um: 'Переклад: українська → японська (вибери речення)', tu: 'Переклад: українська → японська (збери речення)',
   w: 'Слова', k: 'Канджі', g: 'Вибір граматики', l: 'Аудіювання', e: 'Пошук помилки',
   ts: 'Переклад речень: українська → японська (напишіть)',
   wt: 'Слово: напиши сам(а)',
 };
 // setup groups (checkboxes); names that must fit two lines of a card
-const TYPE_SHORT = { ts: 'Напишіть речення: українська → японська' };
-const TYPE_GROUPS = [['Граматика', ['p', 'v', 'c', 'g', 'e', 'tj', 'tu', 'ts']], ['Слова', ['w', 'wt', 'l']], ['Канджі', ['k']]];
+const TYPE_SHORT = { um: 'Виберіть речення: українська → японська', tu: 'Складіть речення: українська → японська', ts: 'Напишіть речення: українська → японська' };
+const TYPE_GROUPS = [['Граматика', ['p', 'v', 'c', 'g', 'e', 'tj', 'um', 'tu', 'ts']], ['Слова', ['w', 'wt', 'l']], ['Канджі', ['k']]];
 // hints of «Переклад речень» and how much they lower the score
 const HINTS = { w: ['Слова', 0.15], g: ['Граматика', 0.1], f: ['Перша частина', 0.25] };
 // hint of «Слово: напиши сам(а)» (the first kana) and how much it lowers the score
@@ -158,7 +159,7 @@ function availability(c) {
   const words = wordCards(c), ks = kanjiPool(c), verbs = words.filter(w => w.verbGroup && /ます$/.test(w.japanese));
   return {
     p: bankItems(c, 'p').length, v: bankItems(c, 'v').length, e: bankItems(c, 'e').length, g: bankItems(c, 'v').length,
-    tj: bankItems(c, 'tr').length, tu: bankItems(c, 'tr').filter(okTiles).length, w: words.length, c: Math.max(0, +c.to >= 14 ? verbs.length : 0),
+    tj: bankItems(c, 'tr').length, um: bankItems(c, 'tr').length, tu: bankItems(c, 'tr').filter(okTiles).length, w: words.length, c: Math.max(0, +c.to >= 14 ? verbs.length : 0),
     k: ks.length, l: words.length + bankItems(c, 'tr').length, ts: bankItems(c, 'ts').length, wt: words.length,
   };
 }
@@ -175,7 +176,8 @@ function build(c) {
     v: () => qVerb(pickOne(bankItems(c, 'v'))),
     e: () => qError(pickOne(bankItems(c, 'e'))),
     g: () => qGrammar(pickOne(bankItems(c, 'v')), maxL),
-    tj: () => qTransJ(pickOne(bankItems(c, 'tr')), bankItems(c, 'tr')),
+    tj: () => qTransJ(pickOne(bankItems(c, 'tr'))),
+    um: () => qTransU(pickOne(bankItems(c, 'tr'))),
     tu: () => qTiles(pickOne(bankItems(c, 'tr').filter(okTiles))),
     w: () => qWord(pickOne(words), words),
     wt: () => qWordType(pickOne(words), words),
@@ -192,7 +194,9 @@ function build(c) {
     let q = null;
     try { q = pools[t](); } catch (e) { console.warn(e); }
     if (!q || seen.has(q.uid)) continue;
-    seen.add(q.uid);
+    const same = ['tj', 'um', 'tu'].includes(t) && 'tr:' + q.uid.replace(/^[a-z](?=t\d)/, ''); // one sentence should not come back in another direction
+    if (same && seen.has(same) && guard < n * 15) continue;
+    seen.add(q.uid).add(same);
     out.push(q);
   }
   return shuffle(out);
@@ -261,16 +265,28 @@ function qError(it) {
     correct: sentHTML(it.pre, `<b class="ex-hl">${furi(it.a)}</b>`, it.post), x: `Помилка: «${it.w}» → правильно «${plainT(it.a)}». ${it.x}`, src: `урок ${it.l}`,
   };
 }
-function qTransJ(it, pool) {
-  if (!it) return null;
-  const others = uniq(pool.filter(o => o.uk !== it.uk).map(o => o.uk));
-  const ds = uniq([...(it.d || []), ...pick(others, 3)]).filter(d => d !== it.uk).slice(0, 3);
+// Matching questions: 3 wrong options per item, made from the sentence itself by one or two grammar changes (match-core.js).
+function qTransJ(it) {
+  const opts = matchOptions(it);
+  if (!opts) return null;
   const L = gLesson(it.l), p = L?.points.find(x => x.id === it.pt);
   return {
     uid: it.id, type: 'tj', mode: 'choice', self: true, lesson: it.l, ref: gref(it.pt), weak: plainT(p?.title || ''), label: 'Виберіть правильний переклад або напишіть свій',
-    prompt: `<div class="ex-sent" lang="ja">${furi(it.ja)}</div>`, options: shuffle([it.uk, ...ds]).map(o => ({ v: o, h: esc(o) })), answer: it.uk,
+    prompt: `<div class="ex-sent" lang="ja">${furi(it.ja)}</div>`, options: opts.map(o => ({ v: o.uk, h: esc(o.uk), m: o.ja })), answer: it.uk,
     correct: `<div lang="ja">${furi(it.ja)}</div><div>${esc(it.uk)}</div>`,
     x: `Речення ілюструє конструкцію «${plainT(p?.title || '')}»${it.src ? ` (${it.src})` : ''}. Переклад — з розділу «II. Переклад»${it.src ? '' : ' / IV. Граматика'}.`, say: furiSay(it.ja), src: `урок ${it.l}`,
+  };
+}
+/** Ukrainian sentence → choose the Japanese one. */
+function qTransU(it) {
+  const opts = matchOptions(it);
+  if (!opts) return null;
+  const p = gLesson(it.l)?.points.find(x => x.id === it.pt);
+  return {
+    uid: 'm' + it.id, type: 'um', mode: 'choice', lesson: it.l, ref: gref(it.pt), weak: plainT(p?.title || ''), label: 'Виберіть правильне японське речення',
+    prompt: `<div class="ex-big-uk">${esc(it.uk)}</div>`, options: opts.map(o => ({ v: o.ja, h: `<span lang="ja">${furi(o.ja)}</span>`, m: o.uk })), answer: it.ja,
+    correct: `<div lang="ja">${furi(it.ja)}</div><div>${esc(it.uk)}</div>`,
+    x: `Речення ілюструє конструкцію «${plainT(p?.title || '')}»${it.src ? ` (${it.src})` : ''}.`, say: furiSay(it.ja), src: `урок ${it.l}`,
   };
 }
 function qTiles(it) {
@@ -449,7 +465,8 @@ function findContext(word) {
 function qListen(words, tr) {
   if (Math.random() < 0.5 && tr.length) {
     const it = pickOne(tr);
-    const q = qTransJ(it, tr);
+    const q = qTransJ(it);
+    if (!q) return null;
     return { ...q, uid: 'l' + it.id, type: 'l', self: false, label: 'Послухайте речення і виберіть переклад', prompt: '<div class="ex-listen"><button type="button" class="btn primary listen-play" data-play>▶ Прослухати</button><button type="button" class="btn ghost sm" data-slow>Повільно</button></div>' };
   }
   const cd = pickOne(words);
@@ -472,6 +489,8 @@ function judge(q, given) {
 }
 function whyWrong(q, given) {
   if (!given) return '';
+  const o = q.mode === 'choice' && q.options.find(x => x.v === given && x.m); // matching: what the chosen sentence really means
+  if (o) return q.type === 'um' ? `Вибране речення означає: «${o.m}»` : `Такий переклад мало б речення: «${plainT(o.m)}»`;
   if (q.type === 'p' || (q.type === 'e' && q.kind === 'p')) return PART_GEN[given] ? `Ви вибрали «${given}»: ${given} — це ${PART_GEN[given]}. Тут потрібна «${q.answer}».` : '';
   if (q.verb) {
     const f = detectForm(q.verb.base, q.verb.g, given, q.verb.kana);
@@ -511,8 +530,8 @@ const REVIEW_KINDS = {
 const REVIEW_ALL = ['p', 'e', 'tr', 'v', 'ts'];
 const reviewItems = id => (data.bank || []).flatMap(l => l.items.filter(i => i.pt === id && REVIEW_ALL.includes(i.t)));
 function reviewQ(type, it, items, maxL) {
-  if (type === 'tj') return qTransJ(it, items.filter(i => i.t === 'tr').length > 3 ? items.filter(i => i.t === 'tr') : bankItems({ from: 1, to: maxL, part: 'all' }, 'tr'));
-  if (type === 'uj') return qTiles(it);
+  if (type === 'tj') return qTransJ(it);
+  if (type === 'uj') return okTiles(it) && Math.random() < 0.3 ? qTiles(it) : qTransU(it); // mostly choosing, sometimes tiles
   if (type === 'fill') return it.t === 'p' ? qParticle(it) : qVerb(it);
   if (type === 'choose') return qGrammar(it, maxL, 3);
   if (type === 'build') return qSent(it);
@@ -615,6 +634,7 @@ function setupView(root) {
   let c = { ...DEFAULT, ...(last || {}) };
   if (!c.tsAdded) { c.types = uniq([...c.types, 'ts']); c.tsAdded = true; }
   if (!c.wtAdded) { c.types = uniq([...c.types, 'wt']); c.wtAdded = true; }
+  if (!c.umAdded) { if (c.types.includes('tj') || c.types.includes('tu')) c.types = uniq([...c.types, 'um']); c.umAdded = true; }
   const draw = () => {
     const av = availability(c);
     const uav = univAvail(data.univ, data.bank, +c.from, +c.to);
@@ -1071,7 +1091,7 @@ function weakHTML(h) {
   h.slice(-15).forEach(x => (x.mistakes || []).forEach(e => { if (!e.weak) return; const k = e.type + '|' + e.weak; (m[k] ||= { n: 0, e }).n++; }));
   const top = Object.values(m).sort((a, b) => b.n - a.n).slice(0, 10);
   if (!top.length) return '';
-  const groupName = { ...univGroups, p: 'частка', e: 'помилка', v: 'форма', c: 'форма', g: 'граматика', k: 'канджі', w: 'слово', wt: 'слово (написати)', l: 'аудіювання', tj: 'переклад', tu: 'порядок слів', ts: 'конструкція' };
+  const groupName = { ...univGroups, p: 'частка', e: 'помилка', v: 'форма', c: 'форма', g: 'граматика', k: 'канджі', w: 'слово', wt: 'слово (написати)', l: 'аудіювання', tj: 'переклад', um: 'переклад', tu: 'порядок слів', ts: 'конструкція' };
   return `<section class="panel"><h2 class="sec-title">Слабкі місця</h2><p class="muted small">Що ви плутаєте найчастіше (останні 15 спроб):</p>
     <div class="ex-weak">${top.map(({ n, e }) => `<div class="ex-weak-row"><span class="chip">${groupName[e.type] || ''}</span><b lang="ja">${esc(e.weak)}</b><span class="muted">✕ ${n}</span>${e.ref ? `<button type="button" class="ex-ref sm" data-ref='${esc(JSON.stringify(e.ref))}'>Повторити: ${esc(refShort(e.ref))}</button>` : ''}</div>`).join('')}</div></section>`;
 }
